@@ -18,38 +18,18 @@ function c = %DBLDBL_r_s ( a , b )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
+    // Load Internals lib if it's not already loaded
+    // =========================================================================
+    if ~ exists("dbldblinternalslib") then
+        path = dbldbl_getpath (  )
+        load(fullfile(path,"macros","internals","lib"));
+    end
+
 
     dda(1)= a.high
     dda(2)= a.low
-    ddc = dbldbl_div ( dda, b )
+    ddc = dbldbl_dddivd ( dda, b )
     c = dbldbl_new(ddc(1),ddc(2))
 endfunction
 
-function ddc = dbldbl_div (dda , db )
-    // Compute double-double = double-double / double (ddc = dda / db),
-    // using a long division scheme. */
-    split = 2^27 + 1;
-    // Compute a DP approximation to the quotient. */
-    t1 = dda(1) / db;
-    // Split t1 and b into two parts with at most 26 bits each,
-    // using the Dekker-Veltkamp method. */
-    con = t1 * split;
-    t11 = con - (con - t1);
-    t21 = t1 - t11;
-    con = db * split;
-    b1 = con - (con - db);
-    b2 = db - b1;
-    // Compute t1 * b using Dekker’s method. */
-    t12 = t1 *  db;
-    t22 = (((t11 * b1 - t12) + t11 * b2) + t21 * b1) + t21 * b2;
-    // Compute dda - (t12, t22) using Knuth trick. */
-    t11 = dda(1) - t12;
-    e = t11 - dda(1);
-    t21 = ((-t12 - e) + (dda(1) - (t11 - e))) + dda(2) - t22;
-    // Compute high-order word of (t11, t21) and divide by b. */
-    t2 = (t11 + t21) / db;
-    // Renormalize (t1, t2). */
-    ddc(1) = t1 + t2;
-    ddc(2) = t2 - (ddc(1) - t1);
-endfunction
 

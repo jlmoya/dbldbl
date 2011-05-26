@@ -19,33 +19,19 @@ function c = %DBLDBL_a_DBLDBL ( a , b )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
+    // Load Internals lib if it's not already loaded
+    // =========================================================================
+    if ~ exists("dbldblinternalslib") then
+        path = dbldbl_getpath (  )
+        load(fullfile(path,"macros","internals","lib"));
+    end
+
     dda(1)= a.high
     dda(2)= a.low
     ddb(1)= b.high
     ddb(2)= b.low
-    ddc = doubledouble_add ( dda, ddb )
+    ddc = dbldbl_ddadd ( dda, ddb )
     c = dbldbl_new(ddc(1),ddc(2))
 endfunction
 
-function ddc = doubledouble_add ( dda, ddb )
-    // Compute double-double = double-double + double-double
-    // (ddc = dda + ddb).
-    // dda(1) represents high-order word, dda(2) represents low-order word. */
-    // Add two high-order words. */
-    s1 = dda(1) + ddb(1);
-    bv = s1 - dda(1);
-    s2 = ((ddb(1) - bv) + (dda(1) - (s1 - bv)));
-    // Add two low-order words. */
-    t1 = dda(2) + ddb(2);
-    bv = t1 - dda(2);
-    t2 = ((ddb(2) - bv) + (dda(2) - (t1 - bv)));
-    s2 = s2 + t1;
-    // Renormalize (s1, s2) to (t1, s2) */
-    t1 = s1 + s2;
-    s2 = s2 - (t1 - s1);
-    t2 = t2 + s2;
-    // Renormalize (t1, t2) */
-    ddc(1) = t1 + t2;
-    ddc(2) = t2 - (ddc(1) - t1);
-endfunction
 

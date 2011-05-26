@@ -14,6 +14,7 @@ function c = %s_m_DBLDBL ( a , b )
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
+    //  "A Fortran-90 double-double precision library", David Bailey, http://www.nersc.gov/∼dhbailey/mpdist/mpdist.html.
     //
     // Authors
     // Copyright (C) 2011 - Michael Baudin
@@ -27,7 +28,7 @@ function c = %s_m_DBLDBL ( a , b )
 
     ddb(1)= b.high
     ddb(2)= b.low
-    ddc = dbldbl_mul ( ddb, a )
+    ddc = dbldbl_ddmuld ( ddb, a )
     c = dbldbl_new(ddc(1),ddc(2))
 endfunction
 
