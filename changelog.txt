@@ -13,4 +13,5 @@ dbldbl (not released yet)
     * Added ddnrt (not connectable)
     * Added square root
     * Added d/dd
+    * Added dd==dd
 

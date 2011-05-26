@@ -113,4 +113,16 @@ assert_checkequal(c.high,1.940325217482632837588506028804650381214116686498101e-
 a = dbldbl_new ( 3 );
 c = sqrt(a);
 assert_checkequal(c.high,sqrt(3));
+//
+// Comparison
+//
+a = dbldbl_new ( 2 , 4.d-20);
+b = dbldbl_new ( 3 , 5.d-20);
+c = (a == b);
+assert_checkfalse(c);
+//
+a = dbldbl_new ( 2 , 4.d-20);
+b = dbldbl_new ( 2 , 4.d-20);
+c = (a == b);
+assert_checktrue(c);
 
