@@ -6,4 +6,6 @@ dbldbl (not released yet)
     * Added dd / dd
     * Added -dd
     * Added dd - dd
+    * Added d + dd
+    * Added dd + d
 

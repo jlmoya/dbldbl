@@ -13,11 +13,13 @@
 z1 = dbldbl_new ( 2 )
 z2 = dbldbl_new ( 2 )
 z1 + z2
+1 + z2
+z1 + 2
 z1 * 3
 3 * z1
 z1 / 3
 z1 * z2
 z1 / z2
 -z1
-
+z1-z2
 
