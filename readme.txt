@@ -8,13 +8,21 @@ Scilab.
 These floating point numbers have a greater precision (but not a greater range) 
 that doubles.
 
+This module allows to run the following script:
+
+z1 = dbldbl_new ( 2 )
+z2 = dbldbl_new ( 2 )
+z1 + z2
+z1 * 3
+3 * z1
+z1 / 3
+
 See the overview in the help provided with this toolbox.
 
 Features
 --------
 
-TODO 
- * TODO
+ * dbldlb_new creates a new double-double number.
 
 Dependencies
 ------------
