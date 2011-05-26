@@ -24,7 +24,7 @@ function c = %DBLDBL_a_DBLDBL ( a , b )
     ddb(1)= b.high
     ddb(2)= b.low
     ddc = doubledouble_add ( dda, ddb )
-    c = compdiv_doubledouble(ddc(1),ddc(2))
+    c = dbldbl_new(ddc(1),ddc(2))
 endfunction
 
 function ddc = doubledouble_add ( dda, ddb )

@@ -23,10 +23,10 @@ function c = %DBLDBL_m_DBLDBL ( a , b )
     ddb(1)= b.high
     ddb(2)= b.low
     ddc = doubledouble_mul ( dda, ddb )
-    c = compdiv_doubledouble(ddc(1),ddc(2))
+    c = dbldbl_new(ddc(1),ddc(2))
 endfunction
 
-function ddc = doubledouble_mul( dda,  ddb)
+function ddc = doubledouble_mul( dda,  db)
     // Compute double-double = double-double * double (ddc = dda * db). */
     split = 2^27 + 1;
     // Split dda(1) and db into two parts with at most 26 bits each,
