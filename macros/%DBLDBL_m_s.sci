@@ -10,7 +10,7 @@ function c = %DBLDBL_m_s ( a , b )
     // Multiplies a double-double to a double
     //
     // Calling Sequence
-    // c = a * b
+    // ddc = dda * db
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000

@@ -15,4 +15,5 @@ z2 = dbldbl_new ( 2 )
 z1 + z2
 z1 * 3
 3 * z1
+z1 / 3
 

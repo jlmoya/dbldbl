@@ -10,7 +10,7 @@ function c = %DBLDBL_a_DBLDBL ( a , b )
     // Adds a double-double to a double-double
     //
     // Calling Sequence
-    // c = a + b
+    // ddc = dda + ddb
     //
     //
     // Bibliography
