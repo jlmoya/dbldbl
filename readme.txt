@@ -40,11 +40,6 @@ Licence
 
 This toolbox is distributed under the CeCILL license.
 
-Acknowledgements
-----------------
-
-Michael Baudin thanks Robert L. Smith for his suggestsions and support.
-
 Bibliography
 ------------
  * "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
