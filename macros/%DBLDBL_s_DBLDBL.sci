@@ -15,6 +15,7 @@ function c = %DBLDBL_s_DBLDBL ( a , b )
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
+    //  "A Fortran-90 double-double precision library", David Bailey, http://www.nersc.gov/∼dhbailey/mpdist/mpdist.html.
     //
     // Authors
     // Copyright (C) 2011 - Michael Baudin

@@ -10,16 +10,96 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-z1 = dbldbl_new ( 2 )
-z2 = dbldbl_new ( 2 )
-z1 + z2
-1 + z2
-z1 + 2
-z1 * 3
-3 * z1
-z1 / 3
-z1 * z2
-z1 / z2
--z1
-z1-z2
+a = dbldbl_new ( );
+assert_checkequal(a.high,0);
+assert_checkequal(a.low,0);
+//
+a = dbldbl_new ( 2 );
+assert_checkequal(a.high,2);
+assert_checkequal(a.low,0);
+//
+b = dbldbl_new ( 2 , 1.d-20 );
+assert_checkequal(b.high,2);
+assert_checkequal(b.low,1.d-20);
+//
+a = dbldbl_new ( 3 , 4.d-20);
+b = dbldbl_new ( 2 , 5.d-20);
+c = a + b;
+assert_checkequal(c.high,5);
+assert_checkequal(c.low,9.d-20);
+//
+b = dbldbl_new ( 2 , 5.d-20);
+c = 1 + b;
+assert_checkequal(c.high,3);
+assert_checkequal(c.low,5.d-20);
+//
+b = dbldbl_new ( 2 , 5.d-20);
+c = b + 2;
+assert_checkequal(c.high,4);
+assert_checkequal(c.low,5.d-20);
+//
+b = dbldbl_new ( 2 , 5.d-20);
+c = b * 3;
+assert_checkequal(c.high,6);
+assert_checkequal(c.low,15.d-20);
+//
+a = dbldbl_new ( 2 , 5.d-20);
+c = 3 * a;
+assert_checkequal(c.high,6);
+assert_checkequal(c.low,15.d-20);
+//
+a = dbldbl_new ( 2 , 5.d-20);
+c = a / 3;
+assert_checkequal(c.high,2/3);
+assert_checkequal(c.low,3.702410082083854997D-17);
+//
+a = dbldbl_new ( 2 , 4.d-20);
+b = dbldbl_new ( 3 , 5.d-20);
+c = a * b;
+assert_checkequal(c.high,6);
+assert_checkequal(c.low,2.199999999999999849e-19);
+//
+a = dbldbl_new ( 6 , 4.d-20);
+b = dbldbl_new ( 3 , 5.d-20);
+c = a / b;
+assert_checkequal(c.high,2);
+assert_checkequal(c.low,-2.e-20);
+//
+a = dbldbl_new ( 2 , 5.d-20);
+c = -a;
+assert_checkequal(c.high,-2);
+assert_checkequal(c.low,-5.d-20);
+//
+a = dbldbl_new ( 2 , 4.d-20);
+b = dbldbl_new ( 3 , 5.d-20);
+c = a-b;
+assert_checkequal(c.high,-1);
+assert_checkequal(c.low,-1.000000000000000096D-20);
+//
+ddpi = dbldbl_pi ( );
+assert_checkequal(ddpi.high,%pi);
+//
+// Power
+//
+a = dbldbl_new ( 3 );
+c = a^1;
+assert_checkequal(c.high,3);
+c = a^-1;
+assert_checkequal(c.high,3^-1);
+c = a^2;
+assert_checkequal(c.high,3^2);
+c = a^-2;
+assert_checkequal(c.high,3^-2);
+c = a^3;
+assert_checkequal(c.high,3^3);
+c = a^-3;
+assert_checkequal(c.high,3^-3);
+c = a^4;
+assert_checkequal(c.high,3^4);
+c = a^-4;
+assert_checkequal(c.high,3^-4);
+c = a^100;
+assert_checkequal(c.high,5.15377520732011331036461129765621272702107522001e47);
+c = a^-100;
+assert_checkequal(c.high,1.940325217482632837588506028804650381214116686498101e-48);
 

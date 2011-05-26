@@ -8,4 +8,7 @@ dbldbl (not released yet)
     * Added dd - dd
     * Added d + dd
     * Added dd + d
+    * Added ddpi
+    * Added dd^n
+    * Added ddnrt
 

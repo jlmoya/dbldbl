@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function c = %DBLDBLs ( a )
+function c = %DBLDBL_s ( a )
     // Returns -dda
     //
     // Calling Sequence
@@ -15,6 +15,7 @@ function c = %DBLDBLs ( a )
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
+    //  "A Fortran-90 double-double precision library", David Bailey, http://www.nersc.gov/∼dhbailey/mpdist/mpdist.html.
     //
     // Authors
     // Copyright (C) 2011 - Michael Baudin

@@ -54,8 +54,8 @@ function z = dbldbl_new ( varargin )
     endfunction
 
     [lhs,rhs]=argn()
-    apifun_checkrhs ( "compdiv_doubledouble" , rhs , 0:2 )
-    apifun_checklhs ( "compdiv_doubledouble" , lhs , 0:1 )
+    apifun_checkrhs ( "dbldbl_new" , rhs , 0:2 )
+    apifun_checklhs ( "dbldbl_new" , lhs , 0:1 )
     //
     high = argindefault ( rhs , varargin , 1 , 0 )
     low = argindefault ( rhs , varargin , 2 , 0 )
