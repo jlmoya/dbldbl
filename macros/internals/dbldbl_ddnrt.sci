@@ -7,7 +7,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 
-function ddb = dbldbl_ddnrt ( dda, n )
+function ddb = dbldbl_ddnrt ( a, n )
     //   This computes the N-th root of the DD number A and returns the DD result
     //   in B.  N must be at least one.
     //
@@ -26,12 +26,13 @@ function ddb = dbldbl_ddnrt ( dda, n )
 
     //   The reciprocal of the final approximation to A ^ (-1/N) is the N-th root.
 
+pause
 
-    if (a(1) == 0.d0) then
+    if (a(1) == 0 ) then
         b(1) = 0.d0
         b(2) = 0.d0
-        goto 140
-    elseif (a(1) < 0.d0) then
+        return
+    elseif (a(1) < 0 ) then
         error (msprintf("%s: Argument is negative.","dbldbl_ddnrt"))
     end
     if (n <= 0) then
@@ -49,8 +50,8 @@ function ddb = dbldbl_ddnrt ( dda, n )
         return
     end
 
-    f1(1) = 1.d0
-    f1(2) = 0.d0
+    f1(1) = 1
+    f1(2) = 0
 
     //   Compute the initial approximation of A ^ (-1/N).
 

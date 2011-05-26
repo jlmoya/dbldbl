@@ -25,15 +25,31 @@ function z = dbldbl_new ( varargin )
     // Creates a double-double from a double
     //
     // Examples
-    // z1 = dbldbl_new ( 2 )
-    // z2 = dbldbl_new ( 3 )
-    // z1+z2
-    // 3*z2
-    // z1*3
-    // z1/z2
+    // a = dbldbl_new ( )
+    // a = dbldbl_new ( 2 )
+    // a = dbldbl_new ( 2 , 3.d-20)
+    // b = dbldbl_new ( 3 )
+    // // Additions, subtractions
+    // 1+a
+    // a+1
+    // a+b
+    // -a
+    // a-b
+    // // Multiplications, divisions
+    // 3*b
+    // a*3
+    // a*b
+    // a/b
+    // a/3
+    // 3/a
+    // // Powers, nth-root
+    // a^2
+    // a^-3
+    // sqrt(a)
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
+    //  "A Fortran-90 double-double precision library", David Bailey, http://www.nersc.gov/∼dhbailey/mpdist/mpdist.html.
     //
     // Authors
     // Copyright (C) 2011 - Michael Baudin

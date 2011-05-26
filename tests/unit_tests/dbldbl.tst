@@ -53,6 +53,11 @@ c = a / 3;
 assert_checkequal(c.high,2/3);
 assert_checkequal(c.low,3.702410082083854997D-17);
 //
+a = dbldbl_new ( 2 , 5.d-20);
+c = 3 / a;
+assert_checkequal(c.high,1.5);
+assert_checkequal(c.low,-3.749999999999999907D-20);
+//
 a = dbldbl_new ( 2 , 4.d-20);
 b = dbldbl_new ( 3 , 5.d-20);
 c = a * b;
@@ -102,4 +107,10 @@ c = a^100;
 assert_checkequal(c.high,5.15377520732011331036461129765621272702107522001e47);
 c = a^-100;
 assert_checkequal(c.high,1.940325217482632837588506028804650381214116686498101e-48);
+//
+// Square root
+//
+a = dbldbl_new ( 3 );
+c = sqrt(a);
+assert_checkequal(c.high,sqrt(3));
 

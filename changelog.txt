@@ -10,5 +10,7 @@ dbldbl (not released yet)
     * Added dd + d
     * Added ddpi
     * Added dd^n
-    * Added ddnrt
+    * Added ddnrt (not connectable)
+    * Added square root
+    * Added d/dd
 
