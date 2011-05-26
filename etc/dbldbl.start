@@ -6,7 +6,7 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-function root_tlbx = loaddbldbllib ()
+function dbldbllib = loaddbldbllib ()
 
     modulename = "Dbldbl"
     mprintf("Start %s\n",modulename);
@@ -26,7 +26,7 @@ function root_tlbx = loaddbldbllib ()
     if ( %t ) then
         mprintf("\tLoad macros\n");
         pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
-        compdivlib  = lib(pathmacros);
+        dbldbllib  = lib(pathmacros);
     end
 
     // load gateways
@@ -52,22 +52,19 @@ function root_tlbx = loaddbldbllib ()
     // add demos
     // =============================================================================
 
+    if ( %f ) then
     if or(getscilabmode() == ["NW";"STD"]) then
         mprintf("\tLoad demos\n");
         pathdemos = pathconvert(root_tlbx+"/demos/dbldbl.dem.gateway.sce",%f,%t);
         add_demo(modulename,pathdemos);
+    end
     end
 
     // ====================================================================
     // A Welcome message.
 
     mprintf("\tType ""help dbldbl_overview"" for quick start.\n");
-    mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",modulename);
-
-    // =============================================================================
-    // Create variables at level #0
-
-    compdivlib = resume(compdivlib)
+    //mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",modulename);
 
 endfunction
 
@@ -76,7 +73,7 @@ if ( isdef("dbldbllib") ) then
     return;
 end
 
-loaddbldbllib();
+dbldbllib = loaddbldbllib();
 clear loaddbldbllib;
 
 

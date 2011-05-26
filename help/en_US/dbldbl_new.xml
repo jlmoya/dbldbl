@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from dbldbl_new.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="dbldbl_new" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>dbldbl_new</refname><refpurpose>Creates a double-double.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   z = dbldbl_new()
+   z = dbldbl_new(high)
+   z = dbldbl_new(high,low)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>high :</term>
+      <listitem><para> a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0)</para></listitem></varlistentry>
+   <varlistentry><term>low :</term>
+      <listitem><para> a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0)</para></listitem></varlistentry>
+   <varlistentry><term>z :</term>
+      <listitem><para> a double-double, z=z.high+z.low</para></listitem></varlistentry>
+   <varlistentry><term>z.high :</term>
+      <listitem><para> the high-order part of z</para></listitem></varlistentry>
+   <varlistentry><term>z.low :</term>
+      <listitem><para> the low-order part of z</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Creates a double-double from a double
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+z1 = dbldbl_new ( 2 )
+z2 = dbldbl_new ( 3 )
+z1+z2
+z1*z2
+z1/z2
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000</para>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2011 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>
