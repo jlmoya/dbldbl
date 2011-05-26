@@ -4,4 +4,6 @@ dbldbl (not released yet)
     * Initial version: May 2011
     * Added dd * dd
     * Added dd / dd
+    * Added -dd
+    * Added dd - dd
 
