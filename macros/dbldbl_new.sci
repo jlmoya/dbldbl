@@ -28,7 +28,8 @@ function z = dbldbl_new ( varargin )
     // z1 = dbldbl_new ( 2 )
     // z2 = dbldbl_new ( 3 )
     // z1+z2
-    // z1*z2
+    // 3*z2
+    // z1*3
     // z1/z2
     //
     // Bibliography

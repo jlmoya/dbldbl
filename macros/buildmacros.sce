@@ -7,6 +7,9 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 
-tbx_build_macros("dbldbl", get_absolute_file_path("buildmacros.sce"));
+path = get_absolute_file_path('buildmacros.sce')
+tbx_build_macros("dbldbl", path);
+
+exec(fullfile(path,"internals","buildmacros.sce"));
 
 clear tbx_build_macros;
