@@ -80,6 +80,8 @@ c = a / b;
 assert_checkequal(c.dd(1),2);
 assert_checkequal(c.dd(2),-2.e-20);
 //
+// Subtraction
+//
 a = dbldbl_new ( 2 , 5.d-20);
 c = -a;
 assert_checkequal(c.dd(1),-2);
@@ -90,6 +92,13 @@ b = dbldbl_new ( 3 , 5.d-20);
 c = a-b;
 assert_checkequal(c.dd(1),-1);
 assert_checkequal(c.dd(2),-1.000000000000000096D-20);
+//
+x = dbldbl_new(3);
+c = 1-x;
+assert_checkequal(c.dd(1),-2);
+assert_checkequal(c.dd(2),0);
+//
+// Pi
 //
 ddpi = dbldbl_pi ( );
 assert_checkequal(ddpi.dd(1),%pi);
