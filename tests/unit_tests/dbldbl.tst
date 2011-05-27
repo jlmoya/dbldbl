@@ -200,5 +200,21 @@ assert_checkequal(str,"1.234567891234568032781714766793E-10");
 //
 // Switch high and low: error !
 // a = dbldbl_new ( 1.2345678912345678e-26 , 1.23456789123456789e-10);
+//
+// acos, asin
+//
+x = dbldbl_new(0.75);
+a = acos(x);
+assert_checkequal(a.dd(1),0.7227342478134156111783773526413333620252184864244402676267);
+//
+y = dbldbl_new(0.25);
+a = asin(y);
+assert_checkequal(a.dd(1),0.2526802551420786534856574369937109722521937330968381936339);
+//
+y = dbldbl_new(2);
+x = dbldbl_new(3);
+a = atan(y,x);
+assert_checkequal(a.dd(1),0.5880026035475675512456110806250854276017072460559243537260);
+
 
 

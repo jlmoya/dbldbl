@@ -22,4 +22,6 @@ dbldbl (not released yet)
     * Added exp(dd)
     * Added log(dd)
     * Added dbldbl_todec(dd)
+    * Added d-dd.
+    * Added acos, asin, atan.
 

@@ -36,6 +36,7 @@ function z = dbldbl_new ( varargin )
     // a+b
     // -a
     // a-b
+    // 1-a
     // // Multiplications, divisions
     // 3*b
     // a*3
@@ -50,12 +51,19 @@ function z = dbldbl_new ( varargin )
     // // Round to nearest integer
     // a = dbldbl_new ( 2 , 4.d-20);
     // round(a)    
-    // // Cos, sin
+    // // cos, sin
     // cos(a)
     // sin(a)
-    // // Exp, log
+    // // exp, log
     // exp(a)
     // log(a)
+    // // acos, asin
+    // x = dbldbl_new ( 0.75);
+    // acos(x)
+    // asin(x)
+    // // atan(x): not implemented yet
+    // y = dbldbl_new ( 3 );
+    // atan(y,x)
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
