@@ -186,4 +186,10 @@ a = dbldbl_new ( 1.23456789123456789e-10 , 1.2345678912345678e-26 );
 str = dbldbl_todec(a);
 assert_checkequal(str,"1.234567891234568032781714766793E-10");
 
+//
+// Simulate an error while setting the number
+//
+// Switch high and low: error !
+// a = dbldbl_new ( 1.2345678912345678e-26 , 1.23456789123456789e-10);
+
 

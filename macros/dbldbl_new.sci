@@ -16,9 +16,9 @@ function z = dbldbl_new ( varargin )
     // a = dbldbl_new(dd)
     //
     // Parameters
-    // high : a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0)
-    // low : a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0)
-    // dd : a 2-by-1 matrix of real doubles (no complex), dd(1) is the high order part, and dd(2) is the low order part.
+    // high : a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0).
+    // low : a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0). It is expected that abs(low)<abs(high).
+    // dd : a 2-by-1 matrix of real doubles (no complex), dd(1) is the high order part, and dd(2) is the low order part. It is expected that abs(dd(2))<abs(dd(1)).
     // a : a double-double, a=a(1) + a(2), a(1) is the high order part (most significant digits), and a(2) is the low order part (least significant digits).
     //
     // Description
@@ -103,17 +103,23 @@ function z = dbldbl_new ( varargin )
         error(msprintf(gettext("%s: Wrong number of input argument: %d expected.\n"),"dbldbl_new",1))
       end
     end
-
+    //
+    // Fill high and low, if required.
+    if ( argsize == 2 ) then
+      low = high(2)
+      high = high(1)
+    end
+    //
+    // Manage when high and low are mixed
+    if ( abs(high) < abs(low) ) then
+        error(msprintf(gettext("%s: Wrong magnitude of arguments.\n"),"dbldbl_new"))
+    end
     //
     z = tlist([
     "DBLDBL"
     "dd"
     ])
-    if ( argsize == 1 ) then
-      z.dd(1) = high
-      z.dd(2) = low
-    else
-      z.dd = high(:)
-    end
+    z.dd(1) = high
+    z.dd(2) = low
 endfunction
 

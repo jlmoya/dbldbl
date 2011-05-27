@@ -24,9 +24,10 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   z = dbldbl_new()
-   z = dbldbl_new(high)
-   z = dbldbl_new(high,low)
+   a = dbldbl_new()
+   a = dbldbl_new(high)
+   a = dbldbl_new(high,low)
+   a = dbldbl_new(dd)
    
    </synopsis>
 </refsynopsisdiv>
@@ -35,15 +36,13 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>high :</term>
-      <listitem><para> a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0)</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0).</para></listitem></varlistentry>
    <varlistentry><term>low :</term>
-      <listitem><para> a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0)</para></listitem></varlistentry>
-   <varlistentry><term>z :</term>
-      <listitem><para> a double-double, z=z.high+z.low</para></listitem></varlistentry>
-   <varlistentry><term>z.high :</term>
-      <listitem><para> the high-order part of z</para></listitem></varlistentry>
-   <varlistentry><term>z.low :</term>
-      <listitem><para> the low-order part of z</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0). It is expected that abs(low)&lt;abs(high).</para></listitem></varlistentry>
+   <varlistentry><term>dd :</term>
+      <listitem><para> a 2-by-1 matrix of real doubles (no complex), dd(1) is the high order part, and dd(2) is the low order part. It is expected that abs(dd(2))&lt;abs(dd(1)).</para></listitem></varlistentry>
+   <varlistentry><term>a :</term>
+      <listitem><para> a double-double, a=a(1) + a(2), a(1) is the high order part (most significant digits), and a(2) is the low order part (least significant digits).</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -62,6 +61,7 @@ Creates a double-double from a double
 a = dbldbl_new ( )
 a = dbldbl_new ( 2 )
 a = dbldbl_new ( 2 , 3.d-20)
+a = dbldbl_new ( [2 , 3.d-20] )
 b = dbldbl_new ( 3 )
 // Additions, subtractions
 1+a

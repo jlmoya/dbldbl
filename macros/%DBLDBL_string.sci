@@ -21,21 +21,8 @@ function str = %DBLDBL_string ( this )
   k = k + 1
   str(k) = msprintf("==============")
   k = k + 1
-  str(k) = msprintf("dd: %s\n", _tostring(this.dd))
+  str(k) = msprintf("dd: [%s,%s]\n", string(this.dd(1)),string(this.dd(2)))
   k = k + 1
-endfunction
-
-function s = _tostring ( x )
-  if ( x==[] ) then
-    s = "[]"
-  else
-    n = size ( x , "*" )
-    if ( n == 1 ) then
-      s = string(x)
-    else
-      s = "["+strcat(string(x)," ")+"]"
-    end
-  end
 endfunction
 
 
