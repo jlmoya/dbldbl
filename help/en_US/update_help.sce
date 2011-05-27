@@ -20,6 +20,7 @@ helpdir = cwd;
 funmat = [
   "dbldbl_new"
   "dbldbl_angle"
+  "dbldbl_nthroot"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];

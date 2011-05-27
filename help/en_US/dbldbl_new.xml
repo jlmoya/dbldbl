@@ -80,6 +80,12 @@ a/3
 a^2
 a^-3
 sqrt(a)
+// Round to nearest integer
+a = dbldbl_new ( 2 , 4.d-20);
+round(a)
+// Cos, sin
+cos(a)
+sin(a)
 
    ]]></programlisting>
 </refsection>

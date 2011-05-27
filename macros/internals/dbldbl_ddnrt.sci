@@ -26,8 +26,6 @@ function ddb = dbldbl_ddnrt ( a, n )
 
     //   The reciprocal of the final approximation to A ^ (-1/N) is the N-th root.
 
-pause
-
     if (a(1) == 0 ) then
         b(1) = 0.d0
         b(2) = 0.d0
@@ -66,17 +64,17 @@ pause
     for k = 1: 3
         s0 = dbldbl_ddnpwr (b, n)
         s1 = dbldbl_ddmuldd (a, s0)
-        s0 = dbldbl_ddsubdd (f1, s1)
+        s0 = dbldbl_ddsub (f1, s1)
         s1 = dbldbl_ddmuldd (b, s0)
         s0 = dbldbl_dddivd (s1, tn)
-        s1 = dbldbl_ddadddd (b, s0)
+        s1 = dbldbl_ddadd (b, s0)
         b(1) = s1(1)
         b(2) = s1(2)
     end
 
     //   Take the reciprocal to give final result.
 
-    s1 = dddivdd (f1, b)
+    s1 = dbldbl_dddivdd (f1, b)
     ddb(1) = s1(1)
     ddb(2) = s1(2)
 

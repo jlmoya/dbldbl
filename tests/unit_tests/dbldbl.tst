@@ -114,6 +114,12 @@ a = dbldbl_new ( 3 );
 c = sqrt(a);
 assert_checkequal(c.high,sqrt(3));
 //
+// N-th root
+x = dbldbl_new ( 3 );
+y = dbldbl_nthroot ( x , 4 );
+assert_checkequal(y.high,1.3160740129524924608192189017969990551600685902058221767319);
+//
+//
 // Comparison
 //
 a = dbldbl_new ( 2 , 4.d-20);
