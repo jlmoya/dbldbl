@@ -161,3 +161,4 @@ function r = dbldbl_copysign(x,y)
     k = find(y==0)
     r(k) = abs(x(k))
 endfunction
+

@@ -21,6 +21,7 @@ funmat = [
   "dbldbl_new"
   "dbldbl_angle"
   "dbldbl_nthroot"
+  "dbldbl_todec"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];

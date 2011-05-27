@@ -46,6 +46,10 @@ function a = dbldbl_angle ( ddx , ddy )
     apifun_checkrhs ( "dbldbl_angle" , rhs , 2:2 )
     apifun_checklhs ( "dbldbl_angle" , lhs , 0:1 )
     //
+    // Check type
+    apifun_checktype ( "dbldbl_angle" , ddx , "x" , 1 , "DBLDBL" )
+    apifun_checktype ( "dbldbl_angle" , ddy , "y" , 2 , "DBLDBL" )
+    //
     ddx = [x.high;x.low]
     ddy = [y.high;y.low]
     dda = dbldbl_ddangle ( ddx, ddy )
