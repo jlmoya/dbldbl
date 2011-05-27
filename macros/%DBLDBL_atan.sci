@@ -30,7 +30,8 @@ function a = %DBLDBL_atan ( varargin )
     [lhs,rhs]=argn()
     if ( rhs == 1 ) then
       x = varargin(1)
-      error(msprintf(gettext("%s: Not implemented yet.\n"),"dbldbl_atan"))
+      t = x/sqrt(x^2+1)
+      a = asin(t)
     else
       y = varargin(1)
       x = varargin(2)

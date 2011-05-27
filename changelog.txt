@@ -23,6 +23,7 @@ dbldbl (not released yet)
     * Added log(dd)
     * Added dbldbl_todec(dd)
     * Added d-dd.
-    * Added acos, asin, atan.
-    * Added tan.
+    * Added acos(dd), asin(dd), atan(ddy,ddx).
+    * Added tan(dd).
+    * Added atan(dd)
 

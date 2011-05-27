@@ -205,7 +205,7 @@ assert_checkequal(str,"1.234567891234568032781714766793E-10");
 // Switch high and low: error !
 // a = dbldbl_new ( 1.2345678912345678e-26 , 1.23456789123456789e-10);
 //
-// acos, asin
+// acos, asin, atan
 //
 x = dbldbl_new(0.75);
 a = acos(x);
@@ -219,6 +219,10 @@ y = dbldbl_new(2);
 x = dbldbl_new(3);
 a = atan(y,x);
 assert_checkequal(a.dd(1),0.5880026035475675512456110806250854276017072460559243537260);
+//
+x = dbldbl_new(2);
+a = atan(x);
+assert_checkequal(a.dd(1),1.1071487177940905030170654601785370400700476454014326466765);
 
 
 
