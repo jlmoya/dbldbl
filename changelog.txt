@@ -24,4 +24,5 @@ dbldbl (not released yet)
     * Added dbldbl_todec(dd)
     * Added d-dd.
     * Added acos, asin, atan.
+    * Added tan.
 

@@ -51,9 +51,10 @@ function z = dbldbl_new ( varargin )
     // // Round to nearest integer
     // a = dbldbl_new ( 2 , 4.d-20);
     // round(a)    
-    // // cos, sin
+    // // cos, sin, tan
     // cos(a)
     // sin(a)
+    // tan(a)
     // // exp, log
     // exp(a)
     // log(a)

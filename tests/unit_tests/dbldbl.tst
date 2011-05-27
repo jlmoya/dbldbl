@@ -158,7 +158,7 @@ b = round(a);
 assert_checkequal(b.dd(1),2);
 assert_checkequal(b.dd(2),0);
 //
-// cos, sin
+// cos, sin, tan
 //
 a = dbldbl_new ( 2 , 0);
 x = cos(a);
@@ -167,6 +167,10 @@ assert_checkequal(x.dd(1),-0.416146836547142386997568229500762189766000771075544
 a = dbldbl_new ( 2 , 0);
 y = sin(a);
 assert_checkequal(y.dd(1),0.9092974268256816953960198659117448427022549714478902683789);
+//
+a = dbldbl_new ( 2 , 0);
+z = tan(a);
+assert_checkequal(z.dd(1),-2.185039863261518991643306102313682543432017746227663164562);
 //
 // angle
 //
