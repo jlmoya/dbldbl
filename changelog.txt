@@ -26,4 +26,5 @@ dbldbl (not released yet)
     * Added acos(dd), asin(dd), atan(ddy,ddx).
     * Added tan(dd).
     * Added atan(dd)
+    * Added dd-d.
 

@@ -98,6 +98,11 @@ c = 1-x;
 assert_checkequal(c.dd(1),-2);
 assert_checkequal(c.dd(2),0);
 //
+x = dbldbl_new(3);
+c = x-1;
+assert_checkequal(c.dd(1),2);
+assert_checkequal(c.dd(2),0);
+//
 // Pi
 //
 ddpi = dbldbl_pi ( );
