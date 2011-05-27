@@ -28,7 +28,7 @@ function b = %DBLDBL_exp ( a )
 
     dda= [a.high; a.low]
     ddb = dbldbl_ddexp ( dda )
-    b = dbldbl_new(ddb(1),ddb(2))
+    b = dbldbl_new(ddb)
 endfunction
 
 

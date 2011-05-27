@@ -57,6 +57,6 @@ function y = dbldbl_nthroot ( x , n )
     //
     ddx = [x.high;x.low]
     ddb = dbldbl_ddnrt ( ddx, n )
-    y = dbldbl_new(ddb(1),ddb(2))
+    y = dbldbl_new(ddb)
 endfunction
 

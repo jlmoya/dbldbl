@@ -53,6 +53,6 @@ function a = dbldbl_angle ( ddx , ddy )
     ddx = [x.high;x.low]
     ddy = [y.high;y.low]
     dda = dbldbl_ddangle ( ddx, ddy )
-    a = dbldbl_new(dda(1),dda(2))
+    a = dbldbl_new(dda)
 endfunction
 

@@ -13,10 +13,12 @@ function z = dbldbl_new ( varargin )
     // z = dbldbl_new()
     // z = dbldbl_new(high)
     // z = dbldbl_new(high,low)
+    // z = dbldbl_new(dd)
     //
     // Parameters
     // high : a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0)
     // low : a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0)
+    // dd : a 2-by-1 matrix of real doubles (no complex), dd(1) is the high order part, and dd(2) is the low order part.
     // z : a double-double, z=z.high+z.low
     // z.high : the high-order part of z
     // z.low : the low-order part of z
@@ -28,6 +30,7 @@ function z = dbldbl_new ( varargin )
     // a = dbldbl_new ( )
     // a = dbldbl_new ( 2 )
     // a = dbldbl_new ( 2 , 3.d-20)
+    // a = dbldbl_new ( [2 , 3.d-20] )
     // b = dbldbl_new ( 3 )
     // // Additions, subtractions
     // 1+a
@@ -84,13 +87,37 @@ function z = dbldbl_new ( varargin )
     //
     high = argindefault ( rhs , varargin , 1 , 0 )
     low = argindefault ( rhs , varargin , 2 , 0 )
+    //
+    // Check type
+    apifun_checktype ( "dbldbl_new" , high , "high" , 1 , "constant" )
+    apifun_checktype ( "dbldbl_new" , low , "low" , 2 , "constant" )
+    //
+    // Check size
+    argsize = size(high,"*")
+    if ( argsize > 2 ) then
+        error(msprintf(gettext("%s: Wrong size for input argument #%d: %d-by-%d matrix expected.\n"),"dbldbl_new",2,1))
+    end 
+    apifun_checkscalar ( "dbldbl_new" , low , "low" , 2 )
+    //
+    // Check arguments consistency
+    if ( argsize == 2 ) then
+      if ( rhs == 2 ) then
+        error(msprintf(gettext("%s: Wrong number of input argument: %d expected.\n"),"dbldbl_new",1))
+      end
+    end
 
+    //
     z = tlist([
     "DBLDBL"
     "high"
     "low"
     ])
-    z.high = high
-    z.low = low
+    if ( argsize == 1 ) then
+      z.high = high
+      z.low = low
+    else
+      z.high = high(1)
+      z.low = high(2)
+    end
 endfunction
 

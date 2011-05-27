@@ -31,7 +31,7 @@ function c = %s_r_DBLDBL ( a , b )
     ddb(1)= b.high
     ddb(2)= b.low
     ddc = dbldbl_dddivdd ( dda, ddb )
-    c = dbldbl_new(ddc(1),ddc(2))
+    c = dbldbl_new(ddc)
 endfunction
 
 

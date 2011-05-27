@@ -26,10 +26,9 @@ function b = %DBLDBL_round ( a )
         load(fullfile(path,"macros","internals","lib"));
     end
 
-    dda(1)= a.high
-    dda(2)= a.low
+    dda= [a.high; a.low]
     ddb = dbldbl_ddnint ( dda )
-    b = dbldbl_new(ddb(1),ddb(2))
+    b = dbldbl_new(ddb)
 endfunction
 
 

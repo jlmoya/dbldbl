@@ -27,10 +27,9 @@ function b = %DBLDBL_sqrt ( a )
         load(fullfile(path,"macros","internals","lib"));
     end
 
-    dda(1) = a.high
-    dda(2) = a.low
+    dda= [a.high; a.low]
     ddb = dbldbl_ddsqrt ( dda )
-    b = dbldbl_new(ddb(1),ddb(2))
+    b = dbldbl_new(ddb)
 endfunction
 
 

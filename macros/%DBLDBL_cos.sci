@@ -26,10 +26,9 @@ function b = %DBLDBL_cos ( a )
         load(fullfile(path,"macros","internals","lib"));
     end
 
-    dda(1)= a.high
-    dda(2)= a.low
+    dda= [a.high; a.low]
     [ddx,ddy] = dbldbl_ddcssn ( dda )
-    b = dbldbl_new(ddx(1),ddx(2))
+    b = dbldbl_new(ddx)
 endfunction
 
 

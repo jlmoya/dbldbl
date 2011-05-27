@@ -18,9 +18,15 @@ a = dbldbl_new ( 2 );
 assert_checkequal(a.high,2);
 assert_checkequal(a.low,0);
 //
-b = dbldbl_new ( 2 , 1.d-20 );
-assert_checkequal(b.high,2);
-assert_checkequal(b.low,1.d-20);
+a = dbldbl_new ( 2 , 1.d-20 );
+assert_checkequal(a.high,2);
+assert_checkequal(a.low,1.d-20);
+//
+a = dbldbl_new ( [2 , 3.d-20] );
+assert_checkequal(a.high,2);
+assert_checkequal(a.low,3.d-20);
+//
+// Addition
 //
 a = dbldbl_new ( 3 , 4.d-20);
 b = dbldbl_new ( 2 , 5.d-20);
@@ -38,6 +44,8 @@ c = b + 2;
 assert_checkequal(c.high,4);
 assert_checkequal(c.low,5.d-20);
 //
+// Multiplication
+//
 b = dbldbl_new ( 2 , 5.d-20);
 c = b * 3;
 assert_checkequal(c.high,6);
@@ -48,6 +56,14 @@ c = 3 * a;
 assert_checkequal(c.high,6);
 assert_checkequal(c.low,15.d-20);
 //
+a = dbldbl_new ( 2 , 4.d-20);
+b = dbldbl_new ( 3 , 5.d-20);
+c = a * b;
+assert_checkequal(c.high,6);
+assert_checkequal(c.low,2.199999999999999849e-19);
+//
+// Division
+//
 a = dbldbl_new ( 2 , 5.d-20);
 c = a / 3;
 assert_checkequal(c.high,2/3);
@@ -57,12 +73,6 @@ a = dbldbl_new ( 2 , 5.d-20);
 c = 3 / a;
 assert_checkequal(c.high,1.5);
 assert_checkequal(c.low,-3.749999999999999907D-20);
-//
-a = dbldbl_new ( 2 , 4.d-20);
-b = dbldbl_new ( 3 , 5.d-20);
-c = a * b;
-assert_checkequal(c.high,6);
-assert_checkequal(c.low,2.199999999999999849e-19);
 //
 a = dbldbl_new ( 6 , 4.d-20);
 b = dbldbl_new ( 3 , 5.d-20);
