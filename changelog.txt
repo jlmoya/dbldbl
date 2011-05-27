@@ -19,4 +19,5 @@ dbldbl (not released yet)
     * Added cos(dd), sin(dd)
     * Added a=angle(x,y)
     * Added y = nthroot(x,n)
+    * Added exp(dd)
 

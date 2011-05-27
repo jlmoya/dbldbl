@@ -52,6 +52,8 @@ function z = dbldbl_new ( varargin )
     // // Cos, sin
     // cos(a)
     // sin(a)
+    // // Exp
+    // exp(a)
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
