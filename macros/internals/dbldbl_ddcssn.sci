@@ -60,24 +60,23 @@ function [x,y] = dbldbl_ddcssn ( a )
     7.0710678118654757D-01,  -4.8336466567264567D-17, ...
     7.0710678118654757D-01,  -4.8336466567264567D-17
     ];
-    cs = matrix(2,2,4)
+    cs = matrix(cs,2,2,4)
     pi(1) = 3.1415926535897931D+00
     pi(2) = 1.2246467991473532D-16
 
-    if (a(1) == 0.d0) then
-        x(1) = 1.d0
-        x(2) = 0.d0
-        y(1) = 0.d0
-        y(2) = 0.d0
+    if (a(1) == 0) then
+        x(1) = 1
+        x(2) = 0
+        y(1) = 0
+        y(2) = 0
         return
     end
 
-    f(1) = 1.d0
-    f(2) = 0.d0
+    f(1) = 1
+    f(2) = 0
 
     //   Reduce to between - Pi and Pi.
-
-    s0 = dbldbl_ddmuld (pi, 2.d0 )
+    s0 = dbldbl_ddmuld (pi, 2 )
     s1 = dbldbl_dddivdd (a, s0 )
     s2 = dbldbl_ddnint (s1 )
     s3 = dbldbl_ddsub (s1, s2 )
@@ -87,44 +86,45 @@ function [x,y] = dbldbl_ddcssn ( a )
     //   KB are the integers a and b of the algorithm above.
 
     t1 = s3(1)
-    t2 = 4.d0 * t1
-    ka = nint (t2)
-    kb = nint (8.d0 * (t2 - ka))
-    t1 = (8 * ka + kb) / 32.d0
+    t2 = 4 * t1
+    ka = round (t2)
+    kb = round (8 * (t2 - ka))
+    t1 = (8 * ka + kb) / 32
     s1(1) = t1
-    s1(2) = 0.d0
+    s1(2) = 0
     s2 = dbldbl_ddsub (s3, s1 )
     s1 = dbldbl_ddmuldd (s0, s2 )
 
     //   Compute cosine and sine of the reduced argument s using Taylor's series.
 
-    if (s1(1) == 0.d0) then
-        s0(1) = 0.d0
-        s0(2) = 0.d0
+    if (s1(1) == 0) then
+        s0(1) = 0
+        s0(2) = 0
     else
-    s0(1) = s1(1)
-    s0(2) = s1(2)
-    s2 = dbldbl_ddmuldd (s0, s0 )
-    l1 = 0
+        s0(1) = s1(1)
+        s0(2) = s1(2)
+        s2 = dbldbl_ddmuldd (s0, s0 )
+        l1 = 0
 
-    while ( %f )
-        if (l1 == 100) then
-            error(msprintf("%s: Iteration limit exceeded.","dbldbl_ddcssn"))
+        while ( %t )
+	    l1 = l1 + 1
+            if (l1 == 100) then
+                error(msprintf("%s: Iteration limit exceeded.","dbldbl_ddcssn"))
+            end
+
+            t2 = - (2 * l1) * (2 * l1 + 1)
+            s3 = dbldbl_ddmuldd (s2, s1 )
+            s1 = dbldbl_dddivd (s3, t2 )
+            s3 = dbldbl_ddadd (s1, s0 )
+            s0(1) = s3(1)
+            s0(2) = s3(2)
+
+            //   Check for convergence of the series.
+
+            if (abs (s1(1)) <= 1d-33 * abs (s3(1))) then
+                break
+            end
         end
-
-        t2 = - (2.d0 * l1) * (2.d0 * l1 + 1.d0)
-        s3 = dbldbl_ddmuldd (s2, s1 )
-        s1 = dbldbl_dddivd (s3, t2 )
-        s3 = dbldbl_ddadd (s1, s0 )
-        s0(1) = s3(1)
-        s0(2) = s3(2)
-
-        //   Check for convergence of the series.
-
-        if (abs (s1(1)) <= 1d-33 * abs (s3(1))) then
-            break
-        end
-    end
     end
 
     //   Compute Cos (s) = Sqrt [1 - Sin^2 (s)].
@@ -140,10 +140,10 @@ function [x,y] = dbldbl_ddcssn ( a )
     kc = abs (kb)
     f(1) = 2.
     if (kc == 0) then
-        s2(1) = 1.d0
-        s2(2) = 0.d0
-        s3(1) = 0.d0
-        s3(2) = 0.d0
+        s2(1) = 1
+        s2(2) = 0
+        s3(1) = 0
+        s3(2) = 0
     else
         s2(1) = cs(1,1,kc)
         s2(2) = cs(2,1,kc)
@@ -193,4 +193,5 @@ function [x,y] = dbldbl_ddcssn ( a )
     end
 
 endfunction
+
 

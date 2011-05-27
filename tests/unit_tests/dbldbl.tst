@@ -132,5 +132,15 @@ a = dbldbl_new ( 2 , 4.d-20);
 b = round(a);
 assert_checkequal(b.high,2);
 assert_checkequal(b.low,0);
+//
+// cos, sin
+//
+a = dbldbl_new ( 2 , 0);
+x = cos(a);
+assert_checkequal(x.high,-0.416146836547142386997568229500762189766000771075544890755);
+//
+a = dbldbl_new ( 2 , 0);
+y = sin(a);
+assert_checkequal(y.high,0.9092974268256816953960198659117448427022549714478902683789);
 
 

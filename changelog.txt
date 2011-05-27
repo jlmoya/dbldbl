@@ -16,4 +16,5 @@ dbldbl (not released yet)
     * Added dd==dd
     * Added ddangle, ddqdc, ddnint, ddcssn (internals)
     * Added round(dd)
+    * Added cos(dd), sin(dd)
 

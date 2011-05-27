@@ -49,6 +49,9 @@ function z = dbldbl_new ( varargin )
     // // Round to nearest integer
     // a = dbldbl_new ( 2 , 4.d-20);
     // round(a)    
+    // // Cos, sin
+    // cos(a)
+    // sin(a)
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
