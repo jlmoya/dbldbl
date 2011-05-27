@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from dbldbl_angle.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="dbldbl_angle" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>dbldbl_angle</refname><refpurpose>Computes the angle at point (x,y).</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   a = dbldbl_angle(x,y)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a double-double, the first point</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a double-double, the second point</para></listitem></varlistentry>
+   <varlistentry><term>a :</term>
+      <listitem><para> a double-double, the angle</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This computes the DD angle A subtended by the DD pair (X, Y) considered as
+a point in the x-y plane.  This is more useful than an arctan or arcsin
+routine, since it places the result correctly in the full circle, i.e.
+-Pi &lt; A &lt;= Pi.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+x = dbldbl_new ( 3 )
+y = dbldbl_new ( 2 )
+a = dbldbl_angle ( x , y )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000</para>
+   <para>"A Fortran-90 double-double precision library", David Bailey, http://www.nersc.gov/∼dhbailey/mpdist/mpdist.html.</para>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2011 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>
