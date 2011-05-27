@@ -63,7 +63,7 @@ function dbldbllib = loaddbldbllib ()
     // ====================================================================
     // A Welcome message.
 
-    mprintf("\tType ""help dbldbl_overview"" for quick start.\n");
+    mprintf("\tType ""help dbldbl_new"" for quick start.\n");
     //mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",modulename);
 
 endfunction

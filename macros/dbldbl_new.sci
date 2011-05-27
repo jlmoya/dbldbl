@@ -46,6 +46,9 @@ function z = dbldbl_new ( varargin )
     // a^2
     // a^-3
     // sqrt(a)
+    // // Round to nearest integer
+    // a = dbldbl_new ( 2 , 4.d-20);
+    // round(a)    
     //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000

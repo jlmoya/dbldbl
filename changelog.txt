@@ -15,4 +15,5 @@ dbldbl (not released yet)
     * Added d/dd
     * Added dd==dd
     * Added ddangle, ddqdc, ddnint, ddcssn (internals)
+    * Added round(dd)
 

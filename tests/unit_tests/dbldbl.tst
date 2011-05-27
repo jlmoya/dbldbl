@@ -125,4 +125,12 @@ a = dbldbl_new ( 2 , 4.d-20);
 b = dbldbl_new ( 2 , 4.d-20);
 c = (a == b);
 assert_checktrue(c);
+//
+// Round
+//
+a = dbldbl_new ( 2 , 4.d-20);
+b = round(a);
+assert_checkequal(b.high,2);
+assert_checkequal(b.low,0);
+
 
