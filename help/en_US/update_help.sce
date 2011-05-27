@@ -19,6 +19,7 @@ mprintf("Updating dbldbl\n");
 helpdir = cwd;
 funmat = [
   "dbldbl_new"
+  "dbldbl_angle"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];

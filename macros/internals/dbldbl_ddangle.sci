@@ -98,7 +98,7 @@ function a = dbldbl_ddangle ( x, y )
     //   Perform the Newton-Raphson iteration described.
 
     for k = 1: 3
-        s2 = dbldbl_ddcssn (a, s1)
+        [s1,s2] = dbldbl_ddcssn (a)
         if (kk == 1) then
             s3 = dbldbl_ddsub (s0, s1)
             s4 = dbldbl_dddivdd (s3, s2)

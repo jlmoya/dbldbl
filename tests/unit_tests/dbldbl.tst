@@ -142,5 +142,11 @@ assert_checkequal(x.high,-0.4161468365471423869975682295007621897660007710755448
 a = dbldbl_new ( 2 , 0);
 y = sin(a);
 assert_checkequal(y.high,0.9092974268256816953960198659117448427022549714478902683789);
-
+//
+// angle
+//
+x = dbldbl_new ( 3 );
+y = dbldbl_new ( 2 );
+a = dbldbl_angle(x,y);
+assert_checkequal(a.high,0.5880026035475675512456110806250854276017072460559243537260);
 
