@@ -20,4 +20,5 @@ dbldbl (not released yet)
     * Added a=angle(x,y)
     * Added y = nthroot(x,n)
     * Added exp(dd)
+    * Added log(dd)
 

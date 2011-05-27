@@ -156,9 +156,13 @@ y = dbldbl_new ( 2 );
 a = dbldbl_angle(x,y);
 assert_checkequal(a.high,0.5880026035475675512456110806250854276017072460559243537260);
 //
-// exp
+// exp, log
 //
 a = dbldbl_new ( 3 );
 b = exp(a);
 assert_checkequal(b.high,20.085536923187667740928529654581717896987907838554150144378);
+//
+a = dbldbl_new ( 3 );
+b = log(a);
+assert_checkequal(b.high,1.0986122886681096913952452369225257046474905578227494517346);
 

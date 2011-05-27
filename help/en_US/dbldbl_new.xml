@@ -86,6 +86,9 @@ round(a)
 // Cos, sin
 cos(a)
 sin(a)
+// Exp, log
+exp(a)
+log(a)
 
    ]]></programlisting>
 </refsection>
