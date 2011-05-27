@@ -10,18 +10,16 @@ function z = dbldbl_new ( varargin )
     // Creates a double-double.
     //
     // Calling Sequence
-    // z = dbldbl_new()
-    // z = dbldbl_new(high)
-    // z = dbldbl_new(high,low)
-    // z = dbldbl_new(dd)
+    // a = dbldbl_new()
+    // a = dbldbl_new(high)
+    // a = dbldbl_new(high,low)
+    // a = dbldbl_new(dd)
     //
     // Parameters
     // high : a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0)
     // low : a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0)
     // dd : a 2-by-1 matrix of real doubles (no complex), dd(1) is the high order part, and dd(2) is the low order part.
-    // z : a double-double, z=z.high+z.low
-    // z.high : the high-order part of z
-    // z.low : the low-order part of z
+    // a : a double-double, a=a(1) + a(2), a(1) is the high order part (most significant digits), and a(2) is the low order part (least significant digits).
     //
     // Description
     // Creates a double-double from a double
@@ -109,15 +107,13 @@ function z = dbldbl_new ( varargin )
     //
     z = tlist([
     "DBLDBL"
-    "high"
-    "low"
+    "dd"
     ])
     if ( argsize == 1 ) then
-      z.high = high
-      z.low = low
+      z.dd(1) = high
+      z.dd(2) = low
     else
-      z.high = high(1)
-      z.low = high(2)
+      z.dd = high(:)
     end
 endfunction
 

@@ -21,9 +21,7 @@ function str = %DBLDBL_string ( this )
   k = k + 1
   str(k) = msprintf("==============")
   k = k + 1
-  str(k) = msprintf("High: %s\n", _tostring(this.high))
-  k = k + 1
-  str(k) = msprintf("Low: %s\n", _tostring(this.low))
+  str(k) = msprintf("dd: %s\n", _tostring(this.dd))
   k = k + 1
 endfunction
 

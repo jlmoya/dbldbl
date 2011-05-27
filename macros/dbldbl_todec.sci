@@ -45,7 +45,6 @@ function b = dbldbl_todec ( a )
     // Check type
     apifun_checktype ( "dbldbl_todec" , a , "a" , 1 , "DBLDBL" )
     //
-    dda = [a.high;a.low]
-    b = dbldbl_ddoutc ( dda )
+    b = dbldbl_ddoutc ( a.dd )
 endfunction
 

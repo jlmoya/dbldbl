@@ -26,11 +26,8 @@ function c = %s_r_DBLDBL ( a , b )
     end
 
 
-    dda(1)= a
-    dda(2)= 0
-    ddb(1)= b.high
-    ddb(2)= b.low
-    ddc = dbldbl_dddivdd ( dda, ddb )
+    dda= [a; 0]
+    ddc = dbldbl_dddivdd ( dda, b.dd )
     c = dbldbl_new(ddc)
 endfunction
 

@@ -26,8 +26,7 @@ function b = %DBLDBL_sin ( a )
         load(fullfile(path,"macros","internals","lib"));
     end
 
-    dda= [a.high; a.low]
-    [ddx,ddy] = dbldbl_ddcssn ( dda )
+    [ddx,ddy] = dbldbl_ddcssn ( a.dd )
     b = dbldbl_new(ddy)
 endfunction
 

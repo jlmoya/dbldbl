@@ -26,8 +26,7 @@ function b = %DBLDBL_exp ( a )
         load(fullfile(path,"macros","internals","lib"));
     end
 
-    dda= [a.high; a.low]
-    ddb = dbldbl_ddexp ( dda )
+    ddb = dbldbl_ddexp ( a.dd )
     b = dbldbl_new(ddb)
 endfunction
 

@@ -55,8 +55,7 @@ function y = dbldbl_nthroot ( x , n )
       error(msprintf("%s: n is not integer.","dbldbl_nthroot"))
     end
     //
-    ddx = [x.high;x.low]
-    ddb = dbldbl_ddnrt ( ddx, n )
+    ddb = dbldbl_ddnrt ( x.dd, n )
     y = dbldbl_new(ddb)
 endfunction
 

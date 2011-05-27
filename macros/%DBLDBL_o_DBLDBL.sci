@@ -27,7 +27,7 @@ function c = %DBLDBL_o_DBLDBL ( a , b )
         load(fullfile(path,"macros","internals","lib"));
     end
 
-    c = (a.high==b.high & a.low==b.low)
+    c = and(a.dd==b.dd)
 endfunction
 
 

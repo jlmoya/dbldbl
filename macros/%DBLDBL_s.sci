@@ -20,7 +20,7 @@ function c = %DBLDBL_s ( a )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
-    c = dbldbl_new(-a.high,-a.low)
+    c = dbldbl_new(-a.dd)
 endfunction
 
 

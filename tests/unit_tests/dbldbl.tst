@@ -11,123 +11,123 @@
 // <-- ENGLISH IMPOSED -->
 
 a = dbldbl_new ( );
-assert_checkequal(a.high,0);
-assert_checkequal(a.low,0);
+assert_checkequal(a.dd(1),0);
+assert_checkequal(a.dd(2),0);
 //
 a = dbldbl_new ( 2 );
-assert_checkequal(a.high,2);
-assert_checkequal(a.low,0);
+assert_checkequal(a.dd(1),2);
+assert_checkequal(a.dd(2),0);
 //
 a = dbldbl_new ( 2 , 1.d-20 );
-assert_checkequal(a.high,2);
-assert_checkequal(a.low,1.d-20);
+assert_checkequal(a.dd(1),2);
+assert_checkequal(a.dd(2),1.d-20);
 //
 a = dbldbl_new ( [2 , 3.d-20] );
-assert_checkequal(a.high,2);
-assert_checkequal(a.low,3.d-20);
+assert_checkequal(a.dd(1),2);
+assert_checkequal(a.dd(2),3.d-20);
 //
 // Addition
 //
 a = dbldbl_new ( 3 , 4.d-20);
 b = dbldbl_new ( 2 , 5.d-20);
 c = a + b;
-assert_checkequal(c.high,5);
-assert_checkequal(c.low,9.d-20);
+assert_checkequal(c.dd(1),5);
+assert_checkequal(c.dd(2),9.d-20);
 //
 b = dbldbl_new ( 2 , 5.d-20);
 c = 1 + b;
-assert_checkequal(c.high,3);
-assert_checkequal(c.low,5.d-20);
+assert_checkequal(c.dd(1),3);
+assert_checkequal(c.dd(2),5.d-20);
 //
 b = dbldbl_new ( 2 , 5.d-20);
 c = b + 2;
-assert_checkequal(c.high,4);
-assert_checkequal(c.low,5.d-20);
+assert_checkequal(c.dd(1),4);
+assert_checkequal(c.dd(2),5.d-20);
 //
 // Multiplication
 //
 b = dbldbl_new ( 2 , 5.d-20);
 c = b * 3;
-assert_checkequal(c.high,6);
-assert_checkequal(c.low,15.d-20);
+assert_checkequal(c.dd(1),6);
+assert_checkequal(c.dd(2),15.d-20);
 //
 a = dbldbl_new ( 2 , 5.d-20);
 c = 3 * a;
-assert_checkequal(c.high,6);
-assert_checkequal(c.low,15.d-20);
+assert_checkequal(c.dd(1),6);
+assert_checkequal(c.dd(2),15.d-20);
 //
 a = dbldbl_new ( 2 , 4.d-20);
 b = dbldbl_new ( 3 , 5.d-20);
 c = a * b;
-assert_checkequal(c.high,6);
-assert_checkequal(c.low,2.199999999999999849e-19);
+assert_checkequal(c.dd(1),6);
+assert_checkequal(c.dd(2),2.199999999999999849e-19);
 //
 // Division
 //
 a = dbldbl_new ( 2 , 5.d-20);
 c = a / 3;
-assert_checkequal(c.high,2/3);
-assert_checkequal(c.low,3.702410082083854997D-17);
+assert_checkequal(c.dd(1),2/3);
+assert_checkequal(c.dd(2),3.702410082083854997D-17);
 //
 a = dbldbl_new ( 2 , 5.d-20);
 c = 3 / a;
-assert_checkequal(c.high,1.5);
-assert_checkequal(c.low,-3.749999999999999907D-20);
+assert_checkequal(c.dd(1),1.5);
+assert_checkequal(c.dd(2),-3.749999999999999907D-20);
 //
 a = dbldbl_new ( 6 , 4.d-20);
 b = dbldbl_new ( 3 , 5.d-20);
 c = a / b;
-assert_checkequal(c.high,2);
-assert_checkequal(c.low,-2.e-20);
+assert_checkequal(c.dd(1),2);
+assert_checkequal(c.dd(2),-2.e-20);
 //
 a = dbldbl_new ( 2 , 5.d-20);
 c = -a;
-assert_checkequal(c.high,-2);
-assert_checkequal(c.low,-5.d-20);
+assert_checkequal(c.dd(1),-2);
+assert_checkequal(c.dd(2),-5.d-20);
 //
 a = dbldbl_new ( 2 , 4.d-20);
 b = dbldbl_new ( 3 , 5.d-20);
 c = a-b;
-assert_checkequal(c.high,-1);
-assert_checkequal(c.low,-1.000000000000000096D-20);
+assert_checkequal(c.dd(1),-1);
+assert_checkequal(c.dd(2),-1.000000000000000096D-20);
 //
 ddpi = dbldbl_pi ( );
-assert_checkequal(ddpi.high,%pi);
+assert_checkequal(ddpi.dd(1),%pi);
 //
 // Power
 //
 a = dbldbl_new ( 3 );
 c = a^1;
-assert_checkequal(c.high,3);
+assert_checkequal(c.dd(1),3);
 c = a^-1;
-assert_checkequal(c.high,3^-1);
+assert_checkequal(c.dd(1),3^-1);
 c = a^2;
-assert_checkequal(c.high,3^2);
+assert_checkequal(c.dd(1),3^2);
 c = a^-2;
-assert_checkequal(c.high,3^-2);
+assert_checkequal(c.dd(1),3^-2);
 c = a^3;
-assert_checkequal(c.high,3^3);
+assert_checkequal(c.dd(1),3^3);
 c = a^-3;
-assert_checkequal(c.high,3^-3);
+assert_checkequal(c.dd(1),3^-3);
 c = a^4;
-assert_checkequal(c.high,3^4);
+assert_checkequal(c.dd(1),3^4);
 c = a^-4;
-assert_checkequal(c.high,3^-4);
+assert_checkequal(c.dd(1),3^-4);
 c = a^100;
-assert_checkequal(c.high,5.15377520732011331036461129765621272702107522001e47);
+assert_checkequal(c.dd(1),5.15377520732011331036461129765621272702107522001e47);
 c = a^-100;
-assert_checkequal(c.high,1.940325217482632837588506028804650381214116686498101e-48);
+assert_checkequal(c.dd(1),1.940325217482632837588506028804650381214116686498101e-48);
 //
 // Square root
 //
 a = dbldbl_new ( 3 );
 c = sqrt(a);
-assert_checkequal(c.high,sqrt(3));
+assert_checkequal(c.dd(1),sqrt(3));
 //
 // N-th root
 x = dbldbl_new ( 3 );
 y = dbldbl_nthroot ( x , 4 );
-assert_checkequal(y.high,1.3160740129524924608192189017969990551600685902058221767319);
+assert_checkequal(y.dd(1),1.3160740129524924608192189017969990551600685902058221767319);
 //
 //
 // Comparison
@@ -146,35 +146,35 @@ assert_checktrue(c);
 //
 a = dbldbl_new ( 2 , 4.d-20);
 b = round(a);
-assert_checkequal(b.high,2);
-assert_checkequal(b.low,0);
+assert_checkequal(b.dd(1),2);
+assert_checkequal(b.dd(2),0);
 //
 // cos, sin
 //
 a = dbldbl_new ( 2 , 0);
 x = cos(a);
-assert_checkequal(x.high,-0.416146836547142386997568229500762189766000771075544890755);
+assert_checkequal(x.dd(1),-0.416146836547142386997568229500762189766000771075544890755);
 //
 a = dbldbl_new ( 2 , 0);
 y = sin(a);
-assert_checkequal(y.high,0.9092974268256816953960198659117448427022549714478902683789);
+assert_checkequal(y.dd(1),0.9092974268256816953960198659117448427022549714478902683789);
 //
 // angle
 //
 x = dbldbl_new ( 3 );
 y = dbldbl_new ( 2 );
 a = dbldbl_angle(x,y);
-assert_checkequal(a.high,0.5880026035475675512456110806250854276017072460559243537260);
+assert_checkequal(a.dd(1),0.5880026035475675512456110806250854276017072460559243537260);
 //
 // exp, log
 //
 a = dbldbl_new ( 3 );
 b = exp(a);
-assert_checkequal(b.high,20.085536923187667740928529654581717896987907838554150144378);
+assert_checkequal(b.dd(1),20.085536923187667740928529654581717896987907838554150144378);
 //
 a = dbldbl_new ( 3 );
 b = log(a);
-assert_checkequal(b.high,1.0986122886681096913952452369225257046474905578227494517346);
+assert_checkequal(b.dd(1),1.0986122886681096913952452369225257046474905578227494517346);
 //
 // Convert to decimal
 //

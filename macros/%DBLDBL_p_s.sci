@@ -31,8 +31,7 @@ function b = %DBLDBL_p_s ( a , n )
       error(msprintf("%s: n is not integer.","%DBLDBL_p_s"))
     end
 
-    dda = [a.high; a.low]
-    ddb = dbldbl_ddnpwr ( dda, n )
+    ddb = dbldbl_ddnpwr ( a.dd, n )
     b = dbldbl_new(ddb)
 endfunction
 

@@ -27,9 +27,7 @@ function c = %DBLDBL_a_s ( a , b )
         load(fullfile(path,"macros","internals","lib"));
     end
 
-    dda= [a.high; a.low]
-    ddb = [b; 0]
-    ddc = dbldbl_ddadd ( dda, ddb )
+    ddc = dbldbl_ddadd ( a.dd, [b;0] )
     c = dbldbl_new(ddc)
 endfunction
 
