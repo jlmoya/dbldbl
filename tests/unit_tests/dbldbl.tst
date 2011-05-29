@@ -44,6 +44,15 @@ c = b + 2;
 assert_checkequal(c.dd(1),4);
 assert_checkequal(c.dd(2),5.d-20);
 //
+// A test which fails with doubles, 
+// because 1+%eps/2==1.
+//
+a = dbldbl_new ( 1 );
+b = dbldbl_new ( %eps/2 );
+c = a + b;
+assert_checkequal(c.dd(1),1);
+assert_checkequal(c.dd(2),%eps/2);
+//
 // Multiplication
 //
 b = dbldbl_new ( 2 , 5.d-20);
@@ -143,8 +152,7 @@ x = dbldbl_new ( 3 );
 y = dbldbl_nthroot ( x , 4 );
 assert_checkequal(y.dd(1),1.3160740129524924608192189017969990551600685902058221767319);
 //
-//
-// Comparison
+// Compare: ==, <, >, <=, >=
 //
 a = dbldbl_new ( 2 , 4.d-20);
 b = dbldbl_new ( 3 , 5.d-20);
@@ -154,6 +162,36 @@ assert_checkfalse(c);
 a = dbldbl_new ( 2 , 4.d-20);
 b = dbldbl_new ( 2 , 4.d-20);
 c = (a == b);
+assert_checktrue(c);
+//
+a = dbldbl_new ( 2 );
+b = dbldbl_new ( 3 );
+c = (a < b);
+assert_checktrue(c);
+//
+a = dbldbl_new ( 2 );
+b = dbldbl_new ( 3 );
+c = (a <= b);
+assert_checktrue(c);
+//
+a = dbldbl_new ( 2 );
+b = dbldbl_new ( 3 );
+c = (a > b);
+assert_checkfalse(c);
+//
+a = dbldbl_new ( 2 );
+b = dbldbl_new ( 3 );
+c = (a >= b);
+assert_checkfalse(c);
+//
+a = dbldbl_new ( 2 );
+b = dbldbl_new ( 2 );
+c = (a >= b);
+assert_checktrue(c);
+//
+a = dbldbl_new ( 2 );
+b = dbldbl_new ( 2 );
+c = (a <= b);
 assert_checktrue(c);
 //
 // Round
@@ -228,6 +266,5 @@ assert_checkequal(a.dd(1),0.5880026035475675512456110806250854276017072460559243
 x = dbldbl_new(2);
 a = atan(x);
 assert_checkequal(a.dd(1),1.1071487177940905030170654601785370400700476454014326466765);
-
 
 

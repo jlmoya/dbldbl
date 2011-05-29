@@ -48,6 +48,14 @@ function z = dbldbl_new ( varargin )
     // a^2
     // a^-3
     // sqrt(a)
+    // // Compare: ==, <, >, <=, >=
+    // a = dbldbl_new ( 2 );
+    // b = dbldbl_new ( 3 );
+    // a == b
+    // a > b
+    // a >= b
+    // a < b
+    // a <= b
     // // Round to nearest integer
     // a = dbldbl_new ( 2 , 4.d-20);
     // round(a)    

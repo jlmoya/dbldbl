@@ -69,6 +69,7 @@ a+1
 a+b
 -a
 a-b
+1-a
 // Multiplications, divisions
 3*b
 a*3
@@ -80,15 +81,31 @@ a/3
 a^2
 a^-3
 sqrt(a)
+// Compare: ==, <, >, <=, >=
+a = dbldbl_new ( 2 );
+b = dbldbl_new ( 3 );
+a == b
+a > b
+a >= b
+a < b
+a <= b
 // Round to nearest integer
 a = dbldbl_new ( 2 , 4.d-20);
 round(a)
-// Cos, sin
+// cos, sin, tan
 cos(a)
 sin(a)
-// Exp, log
+tan(a)
+// exp, log
 exp(a)
 log(a)
+// acos, asin
+x = dbldbl_new ( 0.75);
+acos(x)
+asin(x)
+// atan(x): not implemented yet
+y = dbldbl_new ( 3 );
+atan(y,x)
 
    ]]></programlisting>
 </refsection>
