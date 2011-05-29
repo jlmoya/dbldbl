@@ -35,7 +35,8 @@ function a = %DBLDBL_atan ( varargin )
     else
       y = varargin(1)
       x = varargin(2)
-      a = dbldbl_angle(x,y)
+      dda = dbldbl_ddangle ( x.dd, y.dd )
+      a = dbldbl_new(dda)
     end
 endfunction
 
