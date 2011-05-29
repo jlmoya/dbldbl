@@ -26,5 +26,5 @@ dbldbl (not released yet)
     * Added tan(dd).
     * Added atan(dd)
     * Added dd-d.
-    * Added <, >, <=, >=
+    * Added dd<dd, dd>dd, dd<=dd, dd>=dd
 

@@ -19,7 +19,8 @@ function z = dbldbl_new ( varargin )
     // high : a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0).
     // low : a 1-by-1 matrix of real doubles (no complex), the low-order part (default low=0). It is expected that abs(low)<abs(high).
     // dd : a 2-by-1 matrix of real doubles (no complex), dd(1) is the high order part, and dd(2) is the low order part. It is expected that abs(dd(2))<abs(dd(1)).
-    // a : a double-double, a=a(1) + a(2), a(1) is the high order part (most significant digits), and a(2) is the low order part (least significant digits).
+    // a : a double-double, a is the unevaluated sum a.dd(1) + a.dd(2), a.dd(1) is the high order part (most significant digits), and a.dd(2) is the low order part (least significant digits).
+    // a.dd : a 2-by-1 matrix of doubles, the highest and lowest part of a.
     //
     // Description
     // Creates a double-double from a double

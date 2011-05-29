@@ -71,6 +71,13 @@ c = a * b;
 assert_checkequal(c.dd(1),6);
 assert_checkequal(c.dd(2),2.199999999999999849e-19);
 //
+// A real case of accuracy testing
+a = dbldbl_new(5559999494927543 * 2^-52 , 8123412135034948 * 2^-106);
+b = a * a;
+e = dbldbl_new ( 6864196851717916 * 2^-52 , -5607781580708837 * 2^-113);
+rtol = dbldbl_new(1.e-32);
+assert_checktrue((b-e)/e < rtol);
+//
 // Division
 //
 a = dbldbl_new ( 2 , 5.d-20);
