@@ -201,6 +201,42 @@ b = dbldbl_new ( 2 );
 c = (a <= b);
 assert_checktrue(c);
 //
+// Compare: d op dd, op : <, <=, >, >=
+//
+a = dbldbl_new ( 2 );
+c = (1 < a);
+assert_checktrue(c);
+//
+a = dbldbl_new ( 2 );
+c = (1 <= a);
+assert_checktrue(c);
+//
+a = dbldbl_new ( 2 );
+c = (1 > a);
+assert_checkfalse(c);
+//
+a = dbldbl_new ( 2 );
+c = (1 >= a);
+assert_checkfalse(c);
+//
+// Compare: dd op d, op : <, <=, >, >=
+//
+a = dbldbl_new ( 2 );
+c = (a < 1);
+assert_checkfalse(c);
+//
+a = dbldbl_new ( 2 );
+c = (a <= 1);
+assert_checkfalse(c);
+//
+a = dbldbl_new ( 2 );
+c = (a > 1);
+assert_checktrue(c);
+//
+a = dbldbl_new ( 2 );
+c = (a >= 1);
+assert_checktrue(c);
+//
 // Round
 //
 a = dbldbl_new ( 2 , 4.d-20);
@@ -221,13 +257,6 @@ assert_checkequal(y.dd(1),0.9092974268256816953960198659117448427022549714478902
 a = dbldbl_new ( 2 , 0);
 z = tan(a);
 assert_checkequal(z.dd(1),-2.185039863261518991643306102313682543432017746227663164562);
-//
-// angle
-//
-x = dbldbl_new ( 3 );
-y = dbldbl_new ( 2 );
-a = dbldbl_angle(x,y);
-assert_checkequal(a.dd(1),0.5880026035475675512456110806250854276017072460559243537260);
 //
 // exp, log
 //

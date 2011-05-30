@@ -27,7 +27,7 @@ function a = %DBLDBL_acos ( x )
     end
 
     y=sqrt(1-x^2)
-    a = dbldbl_angle(x,y)
+    a = atan(y,x)
 endfunction
 
 

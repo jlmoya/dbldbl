@@ -27,7 +27,7 @@ function a = %DBLDBL_asin ( y )
     end
 
     x=sqrt(1-y^2)
-    a = dbldbl_angle(x,y)
+    a = atan(y,x)
 endfunction
 
 

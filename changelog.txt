@@ -27,4 +27,6 @@ dbldbl (not released yet)
     * Added atan(dd)
     * Added dd-d.
     * Added dd<dd, dd>dd, dd<=dd, dd>=dd
+    * Added d op dd, op : <, <=, >, >=
+    * Added dd op d, op : <, <=, >, >=
 
