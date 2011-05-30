@@ -14,6 +14,7 @@ function z = dbldbl_new ( varargin )
     // a = dbldbl_new(high)
     // a = dbldbl_new(high,low)
     // a = dbldbl_new(dd)
+    // a = dbldbl_new(str)
     //
     // Parameters
     // high : a 1-by-1 matrix of real doubles (no complex), the high-order part (default high=0).
@@ -21,15 +22,24 @@ function z = dbldbl_new ( varargin )
     // dd : a 2-by-1 matrix of real doubles (no complex), dd(1) is the high order part, and dd(2) is the low order part. It is expected that abs(dd(2))<abs(dd(1)).
     // a : a double-double, a is the unevaluated sum a.dd(1) + a.dd(2), a.dd(1) is the high order part (most significant digits), and a.dd(2) is the low order part (least significant digits).
     // a.dd : a 2-by-1 matrix of doubles, the highest and lowest part of a.
+    // str : a 1-by-1 matrix of strings, with length less than 80, the decimal digits of the double-double.
     //
     // Description
     // Creates a double-double from a double
     //
     // Examples
+    // // Create doubles-doubles from double
     // a = dbldbl_new ( )
     // a = dbldbl_new ( 2 )
     // a = dbldbl_new ( 2 , 3.d-20)
     // a = dbldbl_new ( [2 , 3.d-20] )
+    // // Create from decimal string
+    // a = dbldbl_new ( "1.23456789012345678901234567890" )
+    // a = dbldbl_new ( "1.23456789012345678901234567890e123" )
+    // a = dbldbl_new ( "-1.23456789012345678901234567890E-123" )
+    // a = dbldbl_new ( "1.23456789012345678901234567890d123" )
+    // a = dbldbl_new ( "1.23456789012345678901234567890D123" )
+    // a = dbldbl_new ( "00000001.23456789012345678901234567890D123" )
     // // Additions, subtractions
     // a = dbldbl_new ( 2 )
     // b = dbldbl_new ( 3 )
@@ -147,7 +157,7 @@ function z = dbldbl_new ( varargin )
     low = argindefault ( rhs , varargin , 2 , 0 )
     //
     // Check type
-    apifun_checktype ( "dbldbl_new" , high , "high" , 1 , "constant" )
+    apifun_checktype ( "dbldbl_new" , high , "high" , 1 , ["constant" "string"])
     apifun_checktype ( "dbldbl_new" , low , "low" , 2 , "constant" )
     //
     // Check size
@@ -163,23 +173,60 @@ function z = dbldbl_new ( varargin )
         error(msprintf(gettext("%s: Wrong number of input argument: %d expected.\n"),"dbldbl_new",1))
       end
     end
-    //
-    // Fill high and low, if required.
+    hightype = typeof(high)
     if ( argsize == 2 ) then
-      low = high(2)
-      high = high(1)
+      if ( hightype == "string" ) then
+        error(msprintf(gettext("%s: Wrong type of input argument.\n"),"dbldbl_new"))
+      end
     end
     //
-    // Manage when high and low are mixed
-    if ( abs(high) < abs(low) ) then
-        error(msprintf(gettext("%s: Wrong magnitude of arguments.\n"),"dbldbl_new"))
+    if ( hightype == "string" ) then
+        // a = dbldbl_new(str)
+        z = dbldbl_newstring(high)
+    else
+      if ( rhs == 2 ) then
+        // a = dbldbl_new(high,low)
+        z = dbldbl_newtwoargs(high,low)
+      elseif ( argsize == 2 ) then
+        // a = dbldbl_new(dd)
+        z = dbldbl_newdd(high)
+      else
+        // a = dbldbl_new()
+        // a = dbldbl_new(high)
+        z = dbldbl_newtwoargs(high,low)
+      end
     end
-    //
+endfunction
+function z = dbldbl_newempty()
     z = tlist([
     "DBLDBL"
     "dd"
     ])
+endfunction
+function z = dbldbl_newtwoargs(high,low)
+    z = dbldbl_newempty()
+    //
+    if ( abs(high) < abs(low) ) then
+        error(msprintf(gettext("%s: Wrong magnitude of arguments.\n"),"dbldbl_new"))
+    end
+    //
     z.dd(1) = high
     z.dd(2) = low
+endfunction
+function z = dbldbl_newstring(str)
+    z = dbldbl_newempty()
+    //
+    b = dbldbl_ddinpc ( str )
+    //
+    z.dd = b
+endfunction
+function z = dbldbl_newdd(dd)
+    z = dbldbl_newempty()
+    //
+    if ( abs(dd(1)) < abs(dd(2)) ) then
+        error(msprintf(gettext("%s: Wrong magnitude of arguments.\n"),"dbldbl_new"))
+    end
+    //
+    z.dd = dd
 endfunction
 

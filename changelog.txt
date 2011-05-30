@@ -33,4 +33,5 @@ dbldbl (not released yet)
     * Added dd^d
     * Added int(dd)
     * Added abs(dd)
+    * Added formatting from decimal string
 

@@ -30,7 +30,8 @@ function b = dbldbl_ddoutc ( a )
     //   if desired for custom output.
 
     ln = 40
-    digits = ["0" "1" "2" "3" "4" "5" "6" "7" "8" "9"]
+    digits = "0123456789"
+    digits = strsplit(digits,"")
 
     f = [10; 0]
 
@@ -164,84 +165,5 @@ function b = dbldbl_ddoutc ( a )
     
     // Make one single string
     b = strcat(stripblanks(b),"")
-endfunction
-
-function ca = dbldbl_dddigout (a, n)
-    digits = ["0" "1" "2" "3" "4" "5" "6" "7" "8" "9"]
-
-    ca = ' '
-    is = dbldbl_copysign (1.d0, a)
-    d1 = abs (a)
-
-    set_i = %t
-
-    for i = n : -1 : 1
-        d2 = floor (d1 / 10.d0)
-        k = floor(1.d0 + (d1 - 10.d0 * d2))
-        d1 = d2
-        ca(i) = digits(k)
-        if (d1 == 0.d0) then
-            set_i = %f
-            break
-            //goto 100
-        end
-    end
-
-    if ( set_i ) then
-        i = 0
-    end
-
-    // 100 continue
-
-    if (is < 0 & i > 1) then
-        ca(i-1) = '-'
-    elseif (i == 0 | is < 0 & i == 1) then
-        ca = ['*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*']
-    end
-
-endfunction
-
-function r = dbldbl_copysign(x,y)
-    // Returns r with the magnitude of x and the sign of y.
-    //
-    // Calling Sequence
-    // r = dbldbl_copysign(x,y)
-    //
-    // Parameters
-    // x : a matrix of complex doubles
-    // y : a matrix of complex doubles
-    // r : a matrix of complex doubles, the magnitude of x and the sign of y.
-    //
-    // Description
-    // If y is positive or negative zero, the sign of r is positive.
-    //
-    // Examples
-    //    x = [-5 -4 0 4 5]
-    //    y = [-1 0 1 2 3]
-    //    r = dbldbl_copysign(x,y)
-    //    expected = [-5 4 0 4 5]
-    //
-    // Bibliography
-    //  ISO/IEC 9899 - Programming languages - C, http://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf
-    //
-    // Authors
-    // Copyright (C) 2010 - Michael Baudin
-
-    [lhs,rhs]=argn()
-    if ( rhs<>2 ) then
-        errmsg = sprintf(gettext("%s: Unexpected number of arguments : %d provided while %d to %d are expected."),..
-        "dbldbl_copysign",rhs,1,1)
-        error(errmsg)
-    end
-    if ( size(x) <> size(y) ) then
-        errmsg = sprintf(gettext("%s: Size of x and y are different."),..
-        "dbldbl_copysign")
-        error(errmsg)
-    end
-    r = zeros(x)
-    k = find(y<>0)
-    r(k) = abs(x(k)).*sign(y(k))
-    k = find(y==0)
-    r(k) = abs(x(k))
 endfunction
 

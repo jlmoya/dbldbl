@@ -28,6 +28,7 @@
    a = dbldbl_new(high)
    a = dbldbl_new(high,low)
    a = dbldbl_new(dd)
+   a = dbldbl_new(str)
    
    </synopsis>
 </refsynopsisdiv>
@@ -45,6 +46,8 @@
       <listitem><para> a double-double, a is the unevaluated sum a.dd(1) + a.dd(2), a.dd(1) is the high order part (most significant digits), and a.dd(2) is the low order part (least significant digits).</para></listitem></varlistentry>
    <varlistentry><term>a.dd :</term>
       <listitem><para> a 2-by-1 matrix of doubles, the highest and lowest part of a.</para></listitem></varlistentry>
+   <varlistentry><term>str :</term>
+      <listitem><para> a 1-by-1 matrix of strings, with length less than 80, the decimal digits of the double-double.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -60,12 +63,21 @@ Creates a double-double from a double
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
+// Create doubles-doubles from double
 a = dbldbl_new ( )
 a = dbldbl_new ( 2 )
 a = dbldbl_new ( 2 , 3.d-20)
 a = dbldbl_new ( [2 , 3.d-20] )
-b = dbldbl_new ( 3 )
+// Create from decimal string
+a = dbldbl_new ( "1.23456789012345678901234567890" )
+a = dbldbl_new ( "1.23456789012345678901234567890e123" )
+a = dbldbl_new ( "-1.23456789012345678901234567890E-123" )
+a = dbldbl_new ( "1.23456789012345678901234567890d123" )
+a = dbldbl_new ( "1.23456789012345678901234567890D123" )
+a = dbldbl_new ( "00000001.23456789012345678901234567890D123" )
 // Additions, subtractions
+a = dbldbl_new ( 2 )
+b = dbldbl_new ( 3 )
 1+a
 a+1
 a+b
@@ -73,6 +85,8 @@ a+b
 a-b
 1-a
 // Multiplications, divisions
+a = dbldbl_new ( 2 )
+b = dbldbl_new ( 3 )
 3*b
 a*3
 a*b
@@ -80,8 +94,15 @@ a/b
 a/3
 3/a
 // Powers, nth-root
+a = dbldbl_new ( 2 )
 a^2
 a^-3
+a^1.5
+b = dbldbl_new ( 3 )
+a^b
+b = dbldbl_new ( 1.5 )
+a^b
+// Nth-root (see also dbldbl_nthroot)
 sqrt(a)
 // Compare: ==, <, >, <=, >=
 a = dbldbl_new ( 2 );
@@ -102,22 +123,44 @@ a >= 1
 1 > a
 1 >= a
 // Round to nearest integer
-a = dbldbl_new ( 2 , 4.d-20);
+a = dbldbl_new ( 2.3);
 round(a)
+a = dbldbl_new ( 2.7);
+round(a)
+a = dbldbl_new ( -2.3);
+round(a)
+a = dbldbl_new ( -2.7);
+round(a)
+// Round to zero
+a = dbldbl_new ( 2.3);
+int(a)
+a = dbldbl_new ( 2.7 );
+int(a)
+a = dbldbl_new ( -2.7 );
+int(a)
+a = dbldbl_new ( -2.3 );
+int(a)
 // cos, sin, tan
+a = dbldbl_new ( 2 )
 cos(a)
 sin(a)
 tan(a)
 // exp, log
+a = dbldbl_new ( 2 )
 exp(a)
 log(a)
-// acos, asin
+// acos, asin, atan(x), atan(y,x)
 x = dbldbl_new ( 0.75);
 acos(x)
 asin(x)
-// atan(x): not implemented yet
+atan(x)
 y = dbldbl_new ( 3 );
 atan(y,x)
+// abs
+a = dbldbl_new ( 2.3 );
+abs(a)
+a = dbldbl_new ( -2.3 );
+abs(a)
 
    ]]></programlisting>
 </refsection>

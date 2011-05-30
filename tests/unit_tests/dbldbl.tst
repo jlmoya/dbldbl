@@ -9,7 +9,8 @@
 
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
-
+//
+// new
 a = dbldbl_new ( );
 assert_checkequal(a.dd(1),0);
 assert_checkequal(a.dd(2),0);
@@ -25,6 +26,31 @@ assert_checkequal(a.dd(2),1.d-20);
 a = dbldbl_new ( [2 , 3.d-20] );
 assert_checkequal(a.dd(1),2);
 assert_checkequal(a.dd(2),3.d-20);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890" );
+assert_checkequal(a.dd(1),1.2345678901234567);
+assert_checkequal(a.dd(2),9.85802102047885653E-017);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890E123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
+a = dbldbl_new ( "-1.23456789012345678901234567890E-123" );
+assert_checkequal(a.dd(1),-1.23456789012345684E-123 );
+assert_checkequal(a.dd(2),4.62051539247579440E-140);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890d123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890D123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
+a = dbldbl_new ( "00000001.23456789012345678901234567890D123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
 //
 // Addition
 //
