@@ -126,29 +126,55 @@ assert_checkequal(c.dd(2),0);
 ddpi = dbldbl_pi ( );
 assert_checkequal(ddpi.dd(1),%pi);
 //
-// Power
+// Power: dd^d
 //
 a = dbldbl_new ( 3 );
 c = a^1;
 assert_checkequal(c.dd(1),3);
+//
 c = a^-1;
 assert_checkequal(c.dd(1),3^-1);
+//
 c = a^2;
 assert_checkequal(c.dd(1),3^2);
+//
 c = a^-2;
 assert_checkequal(c.dd(1),3^-2);
+//
 c = a^3;
 assert_checkequal(c.dd(1),3^3);
+//
 c = a^-3;
 assert_checkequal(c.dd(1),3^-3);
+//
 c = a^4;
 assert_checkequal(c.dd(1),3^4);
+//
 c = a^-4;
 assert_checkequal(c.dd(1),3^-4);
+//
 c = a^100;
 assert_checkequal(c.dd(1),5.15377520732011331036461129765621272702107522001e47);
+//
 c = a^-100;
 assert_checkequal(c.dd(1),1.940325217482632837588506028804650381214116686498101e-48);
+//
+// Case where d is not integer
+c = a^1.5;
+assert_checkequal(c.dd(1),5.196152422706631880582339024517);
+//
+// Power: dd^dd
+//
+a = dbldbl_new ( 3 );
+b = dbldbl_new ( 1.5 );
+c = a^b;
+assert_checkequal(c.dd(1),5.196152422706631880582339024517);
+//
+a = dbldbl_new ( 3 );
+b = dbldbl_new ( 2 );
+c = a^b;
+assert_checkequal(c.dd(1),9);
+assert_checkequal(c.dd(2),0);
 //
 // Square root
 //

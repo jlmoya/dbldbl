@@ -28,11 +28,11 @@ function b = %DBLDBL_p_s ( a , n )
     end
 
     if ( floor(n) <> n ) then
-      error(msprintf("%s: n is not integer.","%DBLDBL_p_s"))
+      b = exp(n*log(a))
+    else
+      ddb = dbldbl_ddnpwr ( a.dd, n )
+      b = dbldbl_new(ddb)
     end
-
-    ddb = dbldbl_ddnpwr ( a.dd, n )
-    b = dbldbl_new(ddb)
 endfunction
 
 

@@ -29,4 +29,6 @@ dbldbl (not released yet)
     * Added dd<dd, dd>dd, dd<=dd, dd>=dd
     * Added d op dd, op : <, <=, >, >=
     * Added dd op d, op : <, <=, >, >=
+    * Added dd^dd
+    * Added dd^d
 

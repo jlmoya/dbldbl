@@ -30,8 +30,9 @@ function z = dbldbl_new ( varargin )
     // a = dbldbl_new ( 2 )
     // a = dbldbl_new ( 2 , 3.d-20)
     // a = dbldbl_new ( [2 , 3.d-20] )
-    // b = dbldbl_new ( 3 )
     // // Additions, subtractions
+    // a = dbldbl_new ( 2 )
+    // b = dbldbl_new ( 3 )
     // 1+a
     // a+1
     // a+b
@@ -39,6 +40,8 @@ function z = dbldbl_new ( varargin )
     // a-b
     // 1-a
     // // Multiplications, divisions
+    // a = dbldbl_new ( 2 )
+    // b = dbldbl_new ( 3 )
     // 3*b
     // a*3
     // a*b
@@ -46,8 +49,15 @@ function z = dbldbl_new ( varargin )
     // a/3
     // 3/a
     // // Powers, nth-root
+    // a = dbldbl_new ( 2 )
     // a^2
     // a^-3
+    // a^1.5
+    // b = dbldbl_new ( 3 )
+    // a^b
+    // b = dbldbl_new ( 1.5 )
+    // a^b
+    // // Nth-root (see also dbldbl_nthroot)
     // sqrt(a)
     // // Compare: ==, <, >, <=, >=
     // a = dbldbl_new ( 2 );
@@ -71,17 +81,19 @@ function z = dbldbl_new ( varargin )
     // a = dbldbl_new ( 2 , 4.d-20);
     // round(a)    
     // // cos, sin, tan
+    // a = dbldbl_new ( 2 )
     // cos(a)
     // sin(a)
     // tan(a)
     // // exp, log
+    // a = dbldbl_new ( 2 )
     // exp(a)
     // log(a)
-    // // acos, asin
+    // // acos, asin, atan(x), atan(y,x)
     // x = dbldbl_new ( 0.75);
     // acos(x)
     // asin(x)
-    // // atan(x): not implemented yet
+    // atan(x)
     // y = dbldbl_new ( 3 );
     // atan(y,x)
     //
