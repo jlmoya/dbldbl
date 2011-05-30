@@ -20,6 +20,8 @@ z1 / 3
 We can add, subtract, multiply, dividy, compare double-doubles.
 We can also compute elementary functions: abs, sin, cos, tan, asin, acos, atan, exp, log, sqrt and power.
 
+This is a Scilab port of David H. Bailey's ddfun90.f.
+
 See the overview in the help provided with this toolbox.
 
 Features
@@ -28,12 +30,6 @@ Features
  * dbldlb_new: creates a new double-double number.
  * dbldbl_tostr: Convert to decimal string.
  * dbldbl_nthroot: Computes the n-th root of x.
-
-TODO
-----
-
- * abs(dd)
- * ddeform, ddfform, ddinpc
 
 Dependencies
 ------------
