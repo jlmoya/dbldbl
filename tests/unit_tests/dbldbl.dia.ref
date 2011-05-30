@@ -7,6 +7,8 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
+//
+// new
 a = dbldbl_new ( );
 assert_checkequal(a.dd(1),0);
 assert_checkequal(a.dd(2),0);
@@ -22,6 +24,31 @@ assert_checkequal(a.dd(2),1.d-20);
 a = dbldbl_new ( [2 , 3.d-20] );
 assert_checkequal(a.dd(1),2);
 assert_checkequal(a.dd(2),3.d-20);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890" );
+assert_checkequal(a.dd(1),1.2345678901234567);
+assert_checkequal(a.dd(2),9.85802102047885653E-017);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890E123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
+a = dbldbl_new ( "-1.23456789012345678901234567890E-123" );
+assert_checkequal(a.dd(1),-1.23456789012345684E-123 );
+assert_checkequal(a.dd(2),4.62051539247579440E-140);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890d123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
+a = dbldbl_new ( "1.23456789012345678901234567890D123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
+a = dbldbl_new ( "00000001.23456789012345678901234567890D123" );
+assert_checkequal(a.dd(1),1.23456789012345681E+123 );
+assert_checkequal(a.dd(2),-2.54412302223302791E+106);
+//
 //
 // Addition
 //
@@ -123,29 +150,55 @@ assert_checkequal(c.dd(2),0);
 ddpi = dbldbl_pi ( );
 assert_checkequal(ddpi.dd(1),%pi);
 //
-// Power
+// Power: dd^d
 //
 a = dbldbl_new ( 3 );
 c = a^1;
 assert_checkequal(c.dd(1),3);
+//
 c = a^-1;
 assert_checkequal(c.dd(1),3^-1);
+//
 c = a^2;
 assert_checkequal(c.dd(1),3^2);
+//
 c = a^-2;
 assert_checkequal(c.dd(1),3^-2);
+//
 c = a^3;
 assert_checkequal(c.dd(1),3^3);
+//
 c = a^-3;
 assert_checkequal(c.dd(1),3^-3);
+//
 c = a^4;
 assert_checkequal(c.dd(1),3^4);
+//
 c = a^-4;
 assert_checkequal(c.dd(1),3^-4);
+//
 c = a^100;
 assert_checkequal(c.dd(1),5.15377520732011331036461129765621272702107522001e47);
+//
 c = a^-100;
 assert_checkequal(c.dd(1),1.940325217482632837588506028804650381214116686498101e-48);
+//
+// Case where d is not integer
+c = a^1.5;
+assert_checkequal(c.dd(1),5.196152422706631880582339024517);
+//
+// Power: dd^dd
+//
+a = dbldbl_new ( 3 );
+b = dbldbl_new ( 1.5 );
+c = a^b;
+assert_checkequal(c.dd(1),5.196152422706631880582339024517);
+//
+a = dbldbl_new ( 3 );
+b = dbldbl_new ( 2 );
+c = a^b;
+assert_checkequal(c.dd(1),9);
+assert_checkequal(c.dd(2),0);
 //
 // Square root
 //
@@ -236,11 +289,48 @@ a = dbldbl_new ( 2 );
 c = (a >= 1);
 assert_checktrue(c);
 //
-// Round
+// Round to nearest integer
 //
-a = dbldbl_new ( 2 , 4.d-20);
+a = dbldbl_new ( 2.3 );
 b = round(a);
 assert_checkequal(b.dd(1),2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( 2.7 );
+b = round(a);
+assert_checkequal(b.dd(1),3);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.7 );
+b = round(a);
+assert_checkequal(b.dd(1),-3);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.3 );
+b = round(a);
+assert_checkequal(b.dd(1),-2);
+assert_checkequal(b.dd(2),0);
+//
+// Round to zero
+//
+a = dbldbl_new ( 2.3);
+b = int(a);
+assert_checkequal(b.dd(1),2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( 2.7 );
+b = int(a);
+assert_checkequal(b.dd(1),2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.7 );
+b = int(a);
+assert_checkequal(b.dd(1),-2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.3 );
+b = int(a);
+assert_checkequal(b.dd(1),-2);
 assert_checkequal(b.dd(2),0);
 //
 // cos, sin, tan
@@ -270,11 +360,11 @@ assert_checkequal(b.dd(1),1.0986122886681096913952452369225257046474905578227494
 // Convert to decimal
 //
 a = dbldbl_new ( 1.23456789123456789 , 1.2345678912345678e-16 );
-str = dbldbl_todec(a);
+str = dbldbl_tostr(a);
 assert_checkequal(str,"1.234567891234568016933781263224E0");
 //
 a = dbldbl_new ( 1.23456789123456789e-10 , 1.2345678912345678e-26 );
-str = dbldbl_todec(a);
+str = dbldbl_tostr(a);
 assert_checkequal(str,"1.234567891234568032781714766793E-10");
 //
 // Simulate an error while setting the number
@@ -300,3 +390,26 @@ assert_checkequal(a.dd(1),0.5880026035475675512456110806250854276017072460559243
 x = dbldbl_new(2);
 a = atan(x);
 assert_checkequal(a.dd(1),1.1071487177940905030170654601785370400700476454014326466765);
+//
+// Abs
+//
+a = dbldbl_new ( 2.3 );
+b = abs(a);
+assert_checkequal(b.dd(1),2.3);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.3 );
+b = abs(a);
+assert_checkequal(b.dd(1),2.3);
+assert_checkequal(b.dd(2),0);
+//
+// Formatting
+//
+e = [
+  "Double-double:";
+  "==============";
+  "2.000000000000000000010000000000E0"
+  ];
+a = dbldbl_new ( 2 , 1.d-20 );
+s = string(a);
+assert_checkequal(s,e);

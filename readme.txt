@@ -17,12 +17,17 @@ z1 * 3
 3 * z1
 z1 / 3
 
+We can add, subtract, multiply, dividy, compare double-doubles.
+We can also compute elementary functions: abs, sin, cos, tan, asin, acos, atan, exp, log, sqrt and power.
+
 See the overview in the help provided with this toolbox.
 
 Features
 --------
 
- * dbldlb_new creates a new double-double number.
+ * dbldlb_new: creates a new double-double number.
+ * dbldbl_tostr: Convert to decimal string.
+ * dbldbl_nthroot: Computes the n-th root of x.
 
 TODO
 ----
