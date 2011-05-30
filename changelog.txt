@@ -31,4 +31,5 @@ dbldbl (not released yet)
     * Added dd op d, op : <, <=, >, >=
     * Added dd^dd
     * Added dd^d
+    * Added int(dd)
 

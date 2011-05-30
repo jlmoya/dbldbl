@@ -78,8 +78,23 @@ function z = dbldbl_new ( varargin )
     // 1 > a
     // 1 >= a
     // // Round to nearest integer
-    // a = dbldbl_new ( 2 , 4.d-20);
-    // round(a)    
+    // a = dbldbl_new ( 2.3);
+    // round(a)
+    // a = dbldbl_new ( 2.7);
+    // round(a)
+    // a = dbldbl_new ( -2.3);
+    // round(a)
+    // a = dbldbl_new ( -2.7);
+    // round(a)
+    // // Round to zero
+    // a = dbldbl_new ( 2.3);
+    // int(a)
+    // a = dbldbl_new ( 2.7 );
+    // int(a)
+    // a = dbldbl_new ( -2.7 );
+    // int(a)
+    // a = dbldbl_new ( -2.3 );
+    // int(a)
     // // cos, sin, tan
     // a = dbldbl_new ( 2 )
     // cos(a)

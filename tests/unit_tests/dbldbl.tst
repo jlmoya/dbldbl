@@ -265,11 +265,48 @@ a = dbldbl_new ( 2 );
 c = (a >= 1);
 assert_checktrue(c);
 //
-// Round
+// Round to nearest integer
 //
-a = dbldbl_new ( 2 , 4.d-20);
+a = dbldbl_new ( 2.3 );
 b = round(a);
 assert_checkequal(b.dd(1),2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( 2.7 );
+b = round(a);
+assert_checkequal(b.dd(1),3);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.7 );
+b = round(a);
+assert_checkequal(b.dd(1),-3);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.3 );
+b = round(a);
+assert_checkequal(b.dd(1),-2);
+assert_checkequal(b.dd(2),0);
+//
+// Round to zero
+//
+a = dbldbl_new ( 2.3);
+b = int(a);
+assert_checkequal(b.dd(1),2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( 2.7 );
+b = int(a);
+assert_checkequal(b.dd(1),2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.7 );
+b = int(a);
+assert_checkequal(b.dd(1),-2);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.3 );
+b = int(a);
+assert_checkequal(b.dd(1),-2);
 assert_checkequal(b.dd(2),0);
 //
 // cos, sin, tan
