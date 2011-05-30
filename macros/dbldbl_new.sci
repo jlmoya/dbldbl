@@ -57,6 +57,16 @@ function z = dbldbl_new ( varargin )
     // a >= b
     // a < b
     // a <= b
+    // // Compare dd op d, d op dd, with op: <, <=, >, >=
+    // a = dbldbl_new ( 2 );
+    // a < 1
+    // a <= 1
+    // a > 1
+    // a >= 1
+    // 1 < a
+    // 1 <= a
+    // 1 > a
+    // 1 >= a
     // // Round to nearest integer
     // a = dbldbl_new ( 2 , 4.d-20);
     // round(a)    
