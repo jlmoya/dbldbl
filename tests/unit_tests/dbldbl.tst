@@ -367,5 +367,18 @@ assert_checkequal(a.dd(1),0.5880026035475675512456110806250854276017072460559243
 x = dbldbl_new(2);
 a = atan(x);
 assert_checkequal(a.dd(1),1.1071487177940905030170654601785370400700476454014326466765);
+//
+// Abs
+//
+a = dbldbl_new ( 2.3 );
+b = abs(a);
+assert_checkequal(b.dd(1),2.3);
+assert_checkequal(b.dd(2),0);
+//
+a = dbldbl_new ( -2.3 );
+b = abs(a);
+assert_checkequal(b.dd(1),2.3);
+assert_checkequal(b.dd(2),0);
+
 
 

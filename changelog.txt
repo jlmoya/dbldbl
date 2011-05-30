@@ -32,4 +32,5 @@ dbldbl (not released yet)
     * Added dd^dd
     * Added dd^d
     * Added int(dd)
+    * Added abs(dd)
 

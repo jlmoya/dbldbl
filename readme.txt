@@ -28,9 +28,7 @@ TODO
 ----
 
  * abs(dd)
- * dd < d, dd <= d, dd == d, dd > d, dd >= d (%DBLDBL_1_s, etc...)
- * d < dd, d <= dd, d == dd, d > dd, d >= dd (%s_1_DBLDBL, etc...)
- * x^y, with non-integer y by exp(x*log(y))
+ * ddeform, ddfform, ddinpc
 
 Dependencies
 ------------
