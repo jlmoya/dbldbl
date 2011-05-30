@@ -72,6 +72,8 @@ assert_checkequal(c.dd(1),6);
 assert_checkequal(c.dd(2),2.199999999999999849e-19);
 //
 // A real case of accuracy testing
+// The exact difference: a*a - e = 4.64...e-35
+// a is the double-double representation of 1.23456789123456.
 a = dbldbl_new(5559999494927543 * 2^-52 , 8123412135034948 * 2^-106);
 b = a * a;
 e = dbldbl_new ( 6864196851717916 * 2^-52 , -5607781580708837 * 2^-113);
