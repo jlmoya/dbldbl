@@ -8,6 +8,12 @@
 
 
 function ca = dbldbl_dddigout (a, n)
+    // ca = dbldbl_dddigout (10, 4)
+    // // ca = [" ";" ";"1";"0";" ";" ";" ";" ";" ";" ";" ";" ";" ";" ";" ";" "]
+    //
+    // ca = dbldbl_dddigout (-10, 4)
+    // // ca = [" ";"-";"1";"0";" ";" ";" ";" ";" ";" ";" ";" ";" ";" ";" ";" "]
+
     // Load Internals lib if it's not already loaded
     // =========================================================================
     if ~ exists("dbldblinternalslib") then
@@ -18,7 +24,9 @@ function ca = dbldbl_dddigout (a, n)
     digits = "0123456789"
     digits = strsplit(digits,"")
 
-    ca = ' '
+    ca = blanks(16)
+    ca = strsplit(ca)
+    
     is = dbldbl_copysign (1.d0, a)
     d1 = abs (a)
 
@@ -47,6 +55,5 @@ function ca = dbldbl_dddigout (a, n)
     elseif (i == 0 | is < 0 & i == 1) then
         ca = ['*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*' '*']
     end
-
 endfunction
 

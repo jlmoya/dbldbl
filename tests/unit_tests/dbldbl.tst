@@ -362,11 +362,11 @@ assert_checkequal(b.dd(1),1.0986122886681096913952452369225257046474905578227494
 // Convert to decimal
 //
 a = dbldbl_new ( 1.23456789123456789 , 1.2345678912345678e-16 );
-str = dbldbl_todec(a);
+str = dbldbl_tostr(a);
 assert_checkequal(str,"1.234567891234568016933781263224E0");
 //
 a = dbldbl_new ( 1.23456789123456789e-10 , 1.2345678912345678e-26 );
-str = dbldbl_todec(a);
+str = dbldbl_tostr(a);
 assert_checkequal(str,"1.234567891234568032781714766793E-10");
 
 //
@@ -405,6 +405,17 @@ a = dbldbl_new ( -2.3 );
 b = abs(a);
 assert_checkequal(b.dd(1),2.3);
 assert_checkequal(b.dd(2),0);
+//
+// Formatting
+//
+e = [
+  "Double-double:";
+  "==============";
+  "2.000000000000000000010000000000E0"
+  ];
+a = dbldbl_new ( 2 , 1.d-20 );
+s = string(a);
+assert_checkequal(s,e);
 
 
 

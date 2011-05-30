@@ -21,7 +21,7 @@ function str = %DBLDBL_string ( this )
   k = k + 1
   str(k) = msprintf("==============")
   k = k + 1
-  str(k) = msprintf("%s\n", dbldbl_todec(this))
+  str(k) = msprintf("%s\n", dbldbl_tostr(this))
   k = k + 1
 endfunction
 

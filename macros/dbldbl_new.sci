@@ -149,6 +149,13 @@ function z = dbldbl_new ( varargin )
         end
     endfunction
 
+    // Load Internals lib if it's not already loaded
+    // =========================================================================
+    if ~ exists("dbldblinternalslib") then
+        path = dbldbl_getpath (  )
+        load(fullfile(path,"macros","internals","lib"));
+    end
+
     [lhs,rhs]=argn()
     apifun_checkrhs ( "dbldbl_new" , rhs , 0:2 )
     apifun_checklhs ( "dbldbl_new" , lhs , 0:1 )

@@ -11,6 +11,12 @@ function b = dbldbl_ddoutc ( a )
     //   Converts the DD number A into character form in the string array B(1:40).
     //   The format is analogous to the Fortran E format.
     //
+    // Example
+    // a=[-2.3;0];
+    // b = dbldbl_ddoutc ( a );
+    // b = strcat(b);
+    // // b = "  -2.299999999999999822364316059975E0   "
+    //
     // Bibliography
     //  "Design, Implementation and Testing of Extended and Mixed Precision BLAS", Li et al, 2000
     //  "A Fortran-90 double-double precision library", David Bailey, http://www.nersc.gov/∼dhbailey/mpdist/mpdist.html.
@@ -126,6 +132,7 @@ function b = dbldbl_ddoutc ( a )
 
     //   Insert digit characters in ib.
 
+    b = blanks(40)
     b(1) = ' '
     b(2) = ' '
     if (a(1) >= 0) then
@@ -134,13 +141,13 @@ function b = dbldbl_ddoutc ( a )
         b(3) = '-'
     end
     ii = floor(ib(1))
-    b(4) = digits(ii+1:ii+1)
+    b(4) = digits(ii+1)
     b(5) = '.'
     b(ln) = ' '
 
     for i = 2: ln - 9
         ii = floor(ib(i))
-        b(i+4) = digits(ii+1:ii+1)
+        b(i+4) = digits(ii+1)
     end
 
     //   Insert exponent.
@@ -162,8 +169,5 @@ function b = dbldbl_ddoutc ( a )
     for i = ii + 1: 4
         b(ln-4+i) = ' '
     end
-    
-    // Make one single string
-    b = strcat(stripblanks(b),"")
 endfunction
 
