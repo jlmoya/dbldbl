@@ -20,12 +20,9 @@ function b = %DBLDBL_sqrt ( a )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
-    // Load Internals lib if it's not already loaded
-    // =========================================================================
-    if ~ exists("dbldblinternalslib") then
+    // Load Internals lib
         path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
-    end
+        dbldblinternallib  = lib(fullfile(path,"macros","internals"))
 
     ddb = dbldbl_ddsqrt ( a.dd )
     b = dbldbl_new(ddb)

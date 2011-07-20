@@ -19,12 +19,9 @@ function c = %DBLDBL_s_s ( a , b )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
-    // Load Internals lib if it's not already loaded
-    // =========================================================================
-    if ~ exists("dbldblinternalslib") then
+    // Load Internals lib
         path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
-    end
+        dbldblinternallib  = lib(fullfile(path,"macros","internals"))
 
     c = dbldbl_ddsub(a.dd,[b;0])
     c = dbldbl_new(c)

@@ -19,13 +19,6 @@ function a = %DBLDBL_asin ( y )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
-    // Load Internals lib if it's not already loaded
-    // =========================================================================
-    if ~ exists("dbldblinternalslib") then
-        path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
-    end
-
     x=sqrt(1-y^2)
     a = atan(y,x)
 endfunction

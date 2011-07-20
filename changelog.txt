@@ -34,4 +34,5 @@ dbldbl (0.1)
     * Added int(dd)
     * Added abs(dd)
     * Added formatting from decimal string
-
+    * Fixed the internal lib loading system, to 
+	  make it work under ATOMS.

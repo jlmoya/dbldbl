@@ -8,5 +8,5 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 curpath = get_absolute_file_path("buildmacros.sce");
-genlib("imslsinternalslib",curpath,%f,%t);
+genlib("dbldblinternalslib",curpath,%f,%t);
 clear curpath;

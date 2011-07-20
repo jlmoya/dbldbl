@@ -20,13 +20,6 @@ function c = %DBLDBL_p_DBLDBL ( a , b )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
-    // Load Internals lib if it's not already loaded
-    // =========================================================================
-    if ~ exists("dbldblinternalslib") then
-        path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
-    end
-
     if ( b.dd(2)==0 & floor(b.dd(1)) == b.dd(1)) then
       n = b.dd(1)
       c = a^n

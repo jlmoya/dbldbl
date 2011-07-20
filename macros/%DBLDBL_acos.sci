@@ -19,13 +19,6 @@ function a = %DBLDBL_acos ( x )
     // Authors
     // Copyright (C) 2011 - Michael Baudin
 
-    // Load Internals lib if it's not already loaded
-    // =========================================================================
-    if ~ exists("dbldblinternalslib") then
-        path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
-    end
-
     y=sqrt(1-x^2)
     a = atan(y,x)
 endfunction
