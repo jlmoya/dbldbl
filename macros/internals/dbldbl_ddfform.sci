@@ -34,7 +34,7 @@ function b = dbldbl_ddfform(a, n1, n2)
     // =========================================================================
     if ~ exists("dbldblinternalslib") then
         path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
+        dbldblinternallib  = lib(fullfile(path,"macros","internals"));
     end
 
     ln = 40

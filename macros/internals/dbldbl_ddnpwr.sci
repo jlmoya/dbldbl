@@ -25,7 +25,7 @@ function ddb = dbldbl_ddnpwr ( a, n )
     // =========================================================================
     if ~ exists("dbldblinternalslib") then
         path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
+        dbldblinternallib  = lib(fullfile(path,"macros","internals"));
     end
 
     cl2 = 1.4426950408889633d0

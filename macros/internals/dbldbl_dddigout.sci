@@ -18,7 +18,7 @@ function ca = dbldbl_dddigout (a, n)
     // =========================================================================
     if ~ exists("dbldblinternalslib") then
         path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
+        dbldblinternallib  = lib(fullfile(path,"macros","internals"));
     end
 
     digits = "0123456789"

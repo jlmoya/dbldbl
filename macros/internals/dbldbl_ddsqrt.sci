@@ -32,7 +32,7 @@ function b = dbldbl_ddsqrt ( a )
     // =========================================================================
     if ~ exists("dbldblinternalslib") then
         path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
+        dbldblinternallib  = lib(fullfile(path,"macros","internals"));
     end
 
 

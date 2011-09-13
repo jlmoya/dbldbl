@@ -36,3 +36,5 @@ dbldbl (0.1)
     * Added formatting from decimal string
     * Fixed the internal lib loading system, to 
 	  make it work under ATOMS.
+	* Fixed the internal lib loading system, to 
+	  make it work under ATOMS, again.

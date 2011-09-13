@@ -29,7 +29,7 @@ function b = dbldbl_ddoutc ( a )
     // =========================================================================
     if ~ exists("dbldblinternalslib") then
         path = dbldbl_getpath (  )
-        load(fullfile(path,"macros","internals","lib"));
+        dbldblinternallib  = lib(fullfile(path,"macros","internals"));
     end
 
     //   This routine is called by DDOUT, but it may be directly called by the user
