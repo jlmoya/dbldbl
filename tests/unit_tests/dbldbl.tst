@@ -7,7 +7,7 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 
-// <-- JVM NOT MANDATORY -->
+// <-- CLI SHELL MODE -->
 // <-- ENGLISH IMPOSED -->
 //
 // new
@@ -217,7 +217,7 @@ assert_checkequal(y.dd(1),1.3160740129524924608192189017969990551600685902058221
 //
 a = dbldbl_new ( 2 , 4.d-20);
 b = dbldbl_new ( 3 , 5.d-20);
-c = (a == b);
+c = and(a == b);
 assert_checkfalse(c);
 //
 a = dbldbl_new ( 2 , 4.d-20);
