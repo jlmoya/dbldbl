@@ -1,3 +1,4 @@
+// Copyright (C) 2016 - Michael Baudin
 // Copyright (C) 2011 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -9,8 +10,10 @@
 function dbldbllib = loaddbldbllib ()
 
     modulename = "Dbldbl"
+    verbose_at_startup=%f
+
     mprintf("Start %s\n",modulename);
-    
+
     if ( isdef("dbldbllib") ) then
         warning("	Library is already loaded");
         return;
@@ -20,29 +23,29 @@ function dbldbllib = loaddbldbllib ()
     etc_tlbx  = getshortpathname(etc_tlbx);
     root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
-    //Load  functions library
-    // =============================================================================
-
+    // Load  functions library
     if ( %t ) then
-        mprintf("\tLoad macros\n");
+        if (verbose_at_startup) then
+            mprintf("\tLoad macros\n");
+        end
         pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
         dbldbllib  = lib(pathmacros);
     end
 
     // load gateways
-    // =============================================================================
-
     if ( %f ) then
-        mprintf("\tLoad gateways\n");
+        if (verbose_at_startup) then
+            mprintf("\tLoad gateways\n");
+        end
         ilib_verbose(0);
         exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
     end
 
     // Load and add help chapter
-    // =============================================================================
-
     if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad help\n");
+        if (verbose_at_startup) then
+            mprintf("\tLoad help\n");
+        end
         path_addchapter = pathconvert(root_tlbx+"/jar");
         if ( isdir(path_addchapter) <> [] ) then
             add_help_chapter(modulename, path_addchapter, %F);
@@ -50,21 +53,21 @@ function dbldbllib = loaddbldbllib ()
     end
 
     // add demos
-    // =============================================================================
-
     if ( %f ) then
-    if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad demos\n");
-        pathdemos = pathconvert(root_tlbx+"/demos/dbldbl.dem.gateway.sce",%f,%t);
-        add_demo(modulename,pathdemos);
-    end
+        if or(getscilabmode() == ["NW";"STD"]) then
+            if (verbose_at_startup) then
+                mprintf("\tLoad demos\n");
+            end
+            pathdemos = pathconvert(root_tlbx+"/demos/dbldbl.dem.gateway.sce",%f,%t);
+            add_demo(modulename,pathdemos);
+        end
     end
 
-    // ====================================================================
     // A Welcome message.
-
-    mprintf("\tType ""help dbldbl_new"" for quick start.\n");
-    //mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",modulename);
+    if (verbose_at_startup) then
+        mprintf("\tType ""help dbldbl_new"" for quick start.\n");
+        mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",modulename);
+    end
 
 endfunction
 
