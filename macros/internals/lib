@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<scilablib name="dbldblinternalslib">
+  <macro name="dbldbl_copysign" file="dbldbl_copysign.bin" md5="c2b0ece8d2e0a2c9932b7b8f573b2cd0"/>
+  <macro name="dbldbl_ddadd" file="dbldbl_ddadd.bin" md5="7b8f0046d817500b99ee6e584d6e0138"/>
+  <macro name="dbldbl_ddangle" file="dbldbl_ddangle.bin" md5="a11ed74da10e11c4c3f9e72cfb375b39"/>
+  <macro name="dbldbl_ddcpr" file="dbldbl_ddcpr.bin" md5="d73bc27e7f8ad6e0e58b36b2c76a7735"/>
+  <macro name="dbldbl_ddcssn" file="dbldbl_ddcssn.bin" md5="ff5eb58e0c4c57c10ef4ba671e4c4f19"/>
+  <macro name="dbldbl_dddigin" file="dbldbl_dddigin.bin" md5="e7b346603be50401febca9a2b16197e7"/>
+  <macro name="dbldbl_dddigout" file="dbldbl_dddigout.bin" md5="34b71248ca05082349699e5d51abff6d"/>
+  <macro name="dbldbl_dddivd" file="dbldbl_dddivd.bin" md5="e31590b8344c8ec7198c599f445db172"/>
+  <macro name="dbldbl_dddivdd" file="dbldbl_dddivdd.bin" md5="0a7362d9ed5f6f7caff0fdb03fa4be32"/>
+  <macro name="dbldbl_dddqc" file="dbldbl_dddqc.bin" md5="1b784274e239fec34e910d9175c61daf"/>
+  <macro name="dbldbl_ddeform" file="dbldbl_ddeform.bin" md5="a063698734a101114f6f5bb3698d0f73"/>
+  <macro name="dbldbl_ddexp" file="dbldbl_ddexp.bin" md5="d061dec81391d567096e072c1438437f"/>
+  <macro name="dbldbl_ddfform" file="dbldbl_ddfform.bin" md5="95c460829ecc3caecf9081b384234406"/>
+  <macro name="dbldbl_ddinfr" file="dbldbl_ddinfr.bin" md5="5b229e8d3791a7e754046ae975e7b409"/>
+  <macro name="dbldbl_ddinpc" file="dbldbl_ddinpc.bin" md5="3a623c957f7bea29dd308a4b94bf284a"/>
+  <macro name="dbldbl_ddlog" file="dbldbl_ddlog.bin" md5="29e2d4e2c3afe4604c54a3f32c132b0e"/>
+  <macro name="dbldbl_ddmuld" file="dbldbl_ddmuld.bin" md5="f65f9be65abf8daaf56e6a92c2228d00"/>
+  <macro name="dbldbl_ddmuldd" file="dbldbl_ddmuldd.bin" md5="a326850456f4a80047a775c1bfb59a5b"/>
+  <macro name="dbldbl_ddnint" file="dbldbl_ddnint.bin" md5="a7ca98dfb59df88c9a4e16b251e978be"/>
+  <macro name="dbldbl_ddnpwr" file="dbldbl_ddnpwr.bin" md5="f1fba3022658b5e34764a731f000b15a"/>
+  <macro name="dbldbl_ddnrt" file="dbldbl_ddnrt.bin" md5="4dd5c194559858c8028d12e9d9416ae9"/>
+  <macro name="dbldbl_ddoutc" file="dbldbl_ddoutc.bin" md5="ecedf5fb6b6c64bb1e499a7fe5384be9"/>
+  <macro name="dbldbl_ddqdc" file="dbldbl_ddqdc.bin" md5="ada48e3b83507eb4ed3f28560023a64c"/>
+  <macro name="dbldbl_ddsqrt" file="dbldbl_ddsqrt.bin" md5="d135c3f51ee0ee08b0b9f4ef03d54481"/>
+  <macro name="dbldbl_ddsub" file="dbldbl_ddsub.bin" md5="cac23a3b8abeb338fd00080812eeb214"/>
+  <macro name="dbldbl_dmuld" file="dbldbl_dmuld.bin" md5="f3310c6c609d8ecbad8a812c33993f09"/>
+</scilablib>
