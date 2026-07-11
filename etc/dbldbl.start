@@ -47,7 +47,7 @@ function dbldbllib = loaddbldbllib ()
             mprintf("\tLoad help\n");
         end
         path_addchapter = pathconvert(root_tlbx+"/jar");
-        if ( isdir(path_addchapter) <> [] ) then
+        if isdir(path_addchapter) then
             add_help_chapter(modulename, path_addchapter, %F);
         end
     end
